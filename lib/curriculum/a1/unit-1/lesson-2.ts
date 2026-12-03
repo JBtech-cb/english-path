@@ -7,9 +7,21 @@ export const lesson2: Lesson = {
   subtitle: "Negar e perguntar com o mesmo verbo",
   goal:
     "Negar uma informação e fazer perguntas simples com to be, incluindo as respostas curtas que o inglês exige.",
-  minutes: 15,
+  minutes: 12,
   skills: ["gramatica", "escuta", "fala"],
-  theory: [
+  newWords: [
+    { term: "yes", translation: "sim" },
+    { term: "no", translation: "não" },
+    { term: "not", translation: "não", note: "vem depois do verbo" },
+    { term: "sorry", translation: "desculpe, sinto muito" },
+    { term: "excuse me", translation: "com licença" },
+    { term: "please", translation: "por favor" },
+    { term: "thanks", translation: "obrigado, obrigada" },
+    { term: "welcome", translation: "bem-vindo, bem-vinda" },
+    { term: "really?", translation: "sério?, é mesmo?" },
+    { term: "ready", translation: "pronto, pronta" },
+  ],
+  notebook: [
     {
       heading: "Negar é só acrescentar not",
       body: [
@@ -62,77 +74,61 @@ export const lesson2: Lesson = {
       ],
     },
   ],
-  vocabulary: [
-    { term: "yes", translation: "sim" },
-    { term: "no", translation: "não" },
-    { term: "not", translation: "não", note: "vem depois do verbo" },
-    { term: "sorry", translation: "desculpe, sinto muito" },
-    { term: "excuse me", translation: "com licença" },
-    { term: "please", translation: "por favor" },
-    { term: "thanks", translation: "obrigado, obrigada" },
-    { term: "welcome", translation: "bem-vindo, bem-vinda" },
-    { term: "really?", translation: "sério?, é mesmo?" },
-    { term: "ready", translation: "pronto, pronta" },
-  ],
-  task: {
-    title: "Pergunte e responda sozinho",
-    body:
-      "Escolha três pessoas da sua casa ou do trabalho e faça a mesma pergunta em voz alta: “Is she tired?”, “Are they at home?”. Responda em seguida com a resposta curta completa: “No, she isn't.” O objetivo é a inversão sair sem pensar.",
-  },
-  exercises: [
+  activities: [
     {
       kind: "choice",
-      id: "l2-e1",
+      id: "l2-a1",
       prompt: "I ___ from Spain.",
       options: ["am not", "isn't", "aren't"],
       answer: 0,
       explanation:
-        "Com I, a negativa é am not. A contração é I'm not — “amn't” não existe.",
+        "Com I, a negativa é am not, e a contração é I'm not — “amn't” não existe.",
     },
     {
-      kind: "fill",
-      id: "l2-e2",
-      prompt: "She ___ a doctor.",
+      kind: "type",
+      id: "l2-a2",
+      prompt: "She ___ a doctor. (negativa)",
       answer: ["isn't", "is not"],
-      hint: "negativa de is",
-      explanation: "is not vira isn't. She isn't a doctor.",
+      hint: "is + not",
+      explanation: "is + not vira isn't: She isn't a doctor.",
     },
     {
-      kind: "choice",
-      id: "l2-e3",
-      prompt: "“___ you tired?”",
-      options: ["Are", "Is", "Am"],
-      answer: 0,
+      kind: "build",
+      id: "l2-a3",
+      prompt: "Monte a pergunta: “Você está cansado?”",
+      bank: ["Are", "you", "tired", "Is", "Am"],
+      answer: ["Are", "you", "tired"],
+      hint: "na pergunta o verbo vem antes do sujeito",
       explanation:
-        "You pede are, e na pergunta o verbo vem antes: Are you tired?",
+        "You pede are, e a pergunta começa pelo verbo: Are you tired?",
     },
     {
-      kind: "fill",
-      id: "l2-e4",
+      kind: "type",
+      id: "l2-a4",
       prompt: "___ he your brother?",
       answer: ["is"],
-      explanation: "He pede is. Na pergunta: Is he your brother?",
+      explanation:
+        "He pede is, e a pergunta começa por ele: Is he your brother?",
     },
     {
       kind: "choice",
-      id: "l2-e5",
+      id: "l2-a5",
       prompt: "Resposta curta para “Are you Brazilian?”",
       options: ["Yes, I am.", "Yes, I'm.", "Yes, you are."],
       answer: 0,
       explanation:
-        "A resposta positiva não usa contração: Yes, I am. “Yes, I'm” só aparece quando a frase continua.",
+        "A resposta positiva repete pronome e verbo, sem contração: Yes, I am.",
     },
     {
-      kind: "fill",
-      id: "l2-e6",
-      prompt: "They ___ at home.",
+      kind: "type",
+      id: "l2-a6",
+      prompt: "They ___ at home. (negativa)",
       answer: ["aren't", "are not"],
-      hint: "negativa de are",
-      explanation: "are not vira aren't. They aren't at home.",
+      explanation: "are + not vira aren't: They aren't at home.",
     },
     {
       kind: "choice",
-      id: "l2-e7",
+      id: "l2-a7",
       prompt: "“Is it your bag?” — “No, it ___.”",
       options: ["isn't", "aren't", "not is"],
       answer: 0,
@@ -140,11 +136,55 @@ export const lesson2: Lesson = {
         "It retoma is, então a negativa é it isn't. A ordem “not is” nunca existe em inglês.",
     },
     {
-      kind: "fill",
-      id: "l2-e8",
+      kind: "build",
+      id: "l2-a8",
+      prompt: "Monte a negativa: “Eu não sou professor.”",
+      bank: ["I", "am", "not", "a", "teacher", "is"],
+      answer: ["I", "am", "not", "a", "teacher"],
+      explanation: "Sujeito + verbo + not + o resto: I am not a teacher.",
+    },
+    {
+      kind: "type",
+      id: "l2-a9",
+      prompt: "Traduza para o inglês: “Eles não estão em casa.”",
+      answer: ["they are not at home", "they aren't at home"],
+      explanation:
+        "not vem depois do verbo: they are not / they aren't. Nunca “they not are”.",
+    },
+    {
+      kind: "choice",
+      id: "l2-a10",
       prompt: "___ we late?",
-      answer: ["are"],
+      options: ["Are", "Is", "Am"],
+      answer: 0,
       explanation: "We pede are, e a pergunta começa pelo verbo: Are we late?",
     },
+    {
+      kind: "build",
+      id: "l2-a11",
+      prompt: "Monte a negativa: “Ela não é de Portugal.”",
+      bank: ["She", "isn't", "from", "Portugal", "aren't"],
+      answer: ["She", "isn't", "from", "Portugal"],
+      explanation:
+        "She pede is, e a negativa fica isn't: She isn't from Portugal.",
+    },
+    {
+      kind: "choice",
+      id: "l2-a12",
+      prompt: "Qual frase é a pergunta certa?",
+      options: [
+        "Is she a doctor?",
+        "She is a doctor?",
+        "Does she is a doctor?",
+      ],
+      answer: 0,
+      explanation:
+        "Com to be não existe do/does: a pergunta é só a inversão, Is she a doctor?",
+    },
   ],
+  task: {
+    title: "Pergunte e responda sozinho",
+    body:
+      "Escolha três pessoas da sua casa ou do trabalho e faça a mesma pergunta em voz alta: “Is she tired?”, “Are they at home?”. Responda em seguida com a resposta curta completa: “No, she isn't.” O objetivo é a inversão sair sem pensar.",
+  },
 };
