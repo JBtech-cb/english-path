@@ -6,9 +6,10 @@ import type {
 } from "@/lib/curriculum/types";
 import { a1Outline } from "./a1";
 import { unit1 } from "./a1/unit-1";
+import { unit2 } from "./a1/unit-2";
 
 /**
- * O currículo tem quatro níveis. Por enquanto só o A1 unidade 1 está escrito;
+ * O currículo tem quatro níveis. Por enquanto só o A1 está escrito;
  * as unidades planejadas aparecem no índice com `available: false`.
  */
 export const levelOutlines: LevelOutline[] = [
@@ -36,7 +37,7 @@ export const levelOutlines: LevelOutline[] = [
   },
 ];
 
-export const publishedUnits: Unit[] = [unit1];
+export const publishedUnits: Unit[] = [unit1, unit2];
 
 function normalize(value: string) {
   return value.toLowerCase();
@@ -69,9 +70,9 @@ export function getLesson(unit: Unit, lessonSlug: string): Lesson | undefined {
   );
 }
 
-export function countExercises(unit: Unit): number {
+export function countActivities(unit: Unit): number {
   return unit.lessons.reduce(
-    (total, lesson) => total + lesson.exercises.length,
+    (total, lesson) => total + lesson.activities.length,
     0,
   );
 }
@@ -87,15 +88,25 @@ export function lessonNeighbours(unit: Unit, lesson: Lesson) {
   };
 }
 
-/** Total de conteúdo já escrito, usado na página de currículo. */
+/** Total de conteúdo já escrito, usado nas páginas de currículo e home. */
 export function writtenContent() {
   const lessons = publishedUnits.reduce(
     (total, unit) => total + unit.lessons.length,
     0,
   );
-  const exercises = publishedUnits.reduce(
-    (total, unit) => total + countExercises(unit),
+  const activities = publishedUnits.reduce(
+    (total, unit) => total + countActivities(unit),
     0,
   );
-  return { units: publishedUnits.length, lessons, exercises };
+  const words = publishedUnits.reduce(
+    (total, unit) =>
+      total +
+      unit.lessons.reduce(
+        (lessonTotal, lesson) => lessonTotal + lesson.newWords.length,
+        0,
+      ),
+    0,
+  );
+
+  return { units: publishedUnits.length, lessons, activities, words };
 }
