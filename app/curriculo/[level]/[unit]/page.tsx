@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countExercises, getUnit } from "@/lib/curriculum";
+import { UnitSummary } from "@/components/progress/unit-summary";
+import { countActivities, getUnit } from "@/lib/curriculum";
 
 type Params = { params: Promise<{ level: string; unit: string }> };
 
@@ -42,8 +43,8 @@ export default async function UnitPage({ params }: Params) {
               <dd className="inline text-ink">{unit.lessons.length}</dd>
             </div>
             <div>
-              <dt className="inline">exercícios </dt>
-              <dd className="inline text-ink">{countExercises(unit)}</dd>
+              <dt className="inline">atividades </dt>
+              <dd className="inline text-ink">{countActivities(unit)}</dd>
             </div>
             <div>
               <dt className="inline">nível </dt>
@@ -56,43 +57,56 @@ export default async function UnitPage({ params }: Params) {
       <section>
         <div className="container-page grid gap-12 py-12 lg:grid-cols-[1fr_19rem] lg:gap-20 lg:py-16">
           <div>
-            <p className="label">as quatro lições</p>
+            <p className="label">as lições da unidade</p>
             <ol className="mt-4 rows border-b border-line">
-              {unit.lessons.map((lesson) => (
-                <li key={lesson.slug}>
-                  <Link
-                    href={`/curriculo/${unit.level.toLowerCase()}/${unit.slug}/${lesson.slug}`}
-                    className="grid gap-2 py-6 transition-colors hover:bg-surface sm:grid-cols-[3rem_1fr_auto] sm:gap-6 sm:px-2"
-                  >
-                    <span className="font-mono text-[0.7rem] text-muted">
-                      {String(lesson.number).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h2 className="font-display text-xl font-medium tracking-tight">
-                        {lesson.title}
-                      </h2>
-                      <p className="mt-1 max-w-[34rem] text-sm leading-relaxed text-muted">
-                        {lesson.subtitle}
-                      </p>
-                    </div>
-                    <span className="font-mono text-[0.7rem] text-muted sm:text-right">
-                      {lesson.minutes} min
-                      <br />
-                      {lesson.exercises.length} exercícios
-                    </span>
-                  </Link>
-                </li>
-              ))}
+              {unit.lessons.map((lesson) => {
+                const checkpoint = lesson.kind === "checkpoint";
+
+                return (
+                  <li key={lesson.slug}>
+                    <Link
+                      href={`/curriculo/${unit.level.toLowerCase()}/${unit.slug}/${lesson.slug}`}
+                      className="grid gap-2 py-6 transition-colors hover:bg-surface sm:grid-cols-[3rem_1fr_auto] sm:gap-6 sm:px-2"
+                    >
+                      <span className="font-mono text-[0.7rem] text-muted">
+                        {checkpoint ? "cp" : String(lesson.number).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <h2 className="font-display text-xl font-medium tracking-tight">
+                          {lesson.title}
+                        </h2>
+                        <p className="mt-1 max-w-[34rem] text-sm leading-relaxed text-muted">
+                          {lesson.subtitle}
+                        </p>
+                      </div>
+                      <span className="font-mono text-[0.7rem] text-muted sm:text-right">
+                        {lesson.minutes} min
+                        <br />
+                        {lesson.activities.length} atividades
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ol>
           </div>
 
           <aside className="lg:pt-8">
-            <div className="panel p-6">
+            <div className="panel p-5">
+              <UnitSummary
+                level={unit.level}
+                unit={unit.slug}
+                lessons={unit.lessons.map((lesson) => lesson.slug)}
+              />
+            </div>
+
+            <div className="panel mt-4 p-6">
               <p className="label">objetivo da unidade</p>
               <p className="mt-3 text-[0.95rem] leading-relaxed">{unit.goal}</p>
               <p className="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-muted">
-                Faça uma lição por dia. Se errar mais de três exercícios, repita a
-                lição antes de avançar: a próxima assume esta fechada.
+                Faça uma lição por dia. Se acertar menos de dois terços de
+                primeira, repita a lição antes de avançar: a próxima assume esta
+                fechada.
               </p>
               <Link
                 href={`/curriculo/${unit.level.toLowerCase()}/${unit.slug}/${unit.lessons[0].slug}`}
