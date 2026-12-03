@@ -1,18 +1,19 @@
 import Link from "next/link";
+import { writtenContent } from "@/lib/curriculum";
 import { curriculumTotals, firstLessonHref, levels } from "@/lib/site";
 
 const steps = [
   {
-    title: "Uma regra por lição",
-    body: "Começa com a explicação curta em português, com três exemplos em inglês. Nada de gramática decorada sem uso.",
+    title: "Você usa antes de ler a regra",
+    body: "Cada lição começa por uma situação e um banco de palavras. A explicação aparece depois do erro, em uma ou duas linhas, quando você precisa dela.",
   },
   {
-    title: "Dez exercícios, corrigidos na hora",
-    body: "Completar, ordenar e ouvir. O erro aparece explicado na mesma tela, antes de virar dúvida.",
+    title: "Atividades curtas, corrigidas na hora",
+    body: "Montar a frase, completar digitando e escolher pelo sentido. Errar não bloqueia: a errada volta no fim da lição e depois na revisão.",
   },
   {
     title: "O vocabulário volta depois",
-    body: "Cada palavra nova reaparece no dia 1, 3, 7 e 21. Quando você erra, ela volta antes.",
+    body: "Cada palavra nova volta no dia 1, 3, 7, 16 e 35. Quando você erra, ela volta antes.",
   },
   {
     title: "Uma habilidade por vez",
@@ -120,7 +121,7 @@ export default function HomePage() {
               they pedem are.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 font-mono text-[0.7rem] text-muted">
-              <span>exercício 1 de 8</span>
+              <span>atividade 1 de 12</span>
               <span>15 minutos</span>
             </div>
           </div>
@@ -187,9 +188,9 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-muted">
-                Cada nível fecha com um teste de saída próprio. Se você travar, a unidade
-                fica aberta até a nota passar.
-              </p>
+              Cada nível fecha com um teste de saída próprio. Se você travar, a unidade
+              fica aberta até a nota passar.
+            </p>
           </div>
 
           <ul className="mt-12 rows border-b border-line">
@@ -226,7 +227,8 @@ export default function HomePage() {
             >
               A1, unidade 1 — Hello, I am…
             </Link>
-            . As quatro lições estão abertas, com 33 exercícios corrigidos na hora.
+            . As lições estão abertas, com {writtenContent().activities} atividades
+            corrigidas na hora.
           </p>
         </div>
       </section>

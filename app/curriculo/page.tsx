@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   description:
     "Quatro níveis, vinte e quatro unidades. Veja o que já está escrito e o que entra nas próximas semanas.",
 };
-
 export default function CurriculumPage() {
   const written = writtenContent();
 
@@ -23,8 +22,9 @@ export default function CurriculumPage() {
           </div>
           <div>
             <p className="max-w-md text-[0.95rem] leading-relaxed text-muted">
-              Cada nível tem seis unidades de quatro lições. O conteúdo entra aos
-              poucos: o que aparece aberto aqui já está escrito e corrigido.
+              Cada nível tem seis unidades de três lições e um checkpoint. O conteúdo
+              entra aos poucos: o que aparece aberto aqui já está escrito e
+              corrigido.
             </p>
             <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[0.7rem] text-muted">
               <div>
@@ -36,8 +36,8 @@ export default function CurriculumPage() {
                 <dd className="inline text-ink">{written.lessons}</dd>
               </div>
               <div>
-                <dt className="inline">exercícios </dt>
-                <dd className="inline text-ink">{written.exercises}</dd>
+                <dt className="inline">atividades </dt>
+                <dd className="inline text-ink">{written.activities}</dd>
               </div>
             </dl>
           </div>
