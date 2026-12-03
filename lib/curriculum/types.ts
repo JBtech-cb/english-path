@@ -17,30 +17,45 @@ export const skillLabels: Record<Skill, string> = {
   fala: "fala",
 };
 
-/** Exercício de múltipla escolha: `answer` é o índice da alternativa certa. */
-export type ChoiceExercise = {
-  kind: "choice";
+type ActivityBase = {
+  /** Único dentro da lição. A revisão volta pela lição e pelo id. */
   id: string;
+  /** O pedido da atividade, em português. */
   prompt: string;
-  options: string[];
-  answer: number;
+  /** A correção que aparece depois da resposta. */
   explanation: string;
+  /** Dica curta, opcional, antes da resposta. */
+  hint?: string;
+};
+
+/** Escolher a alternativa certa pelo sentido. */
+export type ChoiceActivity = ActivityBase & {
+  kind: "choice";
+  options: string[];
+  /** Índice da alternativa certa. */
+  answer: number;
+};
+
+/** Montar a frase tocando nas palavras do banco, na ordem certa. */
+export type BuildActivity = ActivityBase & {
+  kind: "build";
+  /** Palavras do banco, na ordem em que aparecem. */
+  bank: string[];
+  /** A frase certa, palavra por palavra. */
+  answer: string[];
 };
 
 /**
- * Exercício de completar. Use `___` no prompt para marcar a lacuna.
- * `answer` lista as formas aceitas (contraída e completa, por exemplo).
+ * Digitar a resposta. Se `prompt` tiver `___`, o campo fica na lacuna;
+ * sem `___`, o campo ocupa a linha inteira (tradução ou frase).
  */
-export type FillExercise = {
-  kind: "fill";
-  id: string;
-  prompt: string;
+export type TypeActivity = ActivityBase & {
+  kind: "type";
+  /** Formas aceitas: a comparação ignora caixa, ponto, hífen e espaço extra. */
   answer: string[];
-  hint?: string;
-  explanation: string;
 };
 
-export type Exercise = ChoiceExercise | FillExercise;
+export type Activity = ChoiceActivity | BuildActivity | TypeActivity;
 
 export type VocabularyItem = {
   term: string;
@@ -58,8 +73,8 @@ export type TheoryTable = {
   rows: string[][];
 };
 
-/** Um bloco de explicação. O corpo vem em parágrafos curtos. */
-export type TheorySection = {
+/** Um bloco do caderno da lição: apoio curto, fora do caminho da prática. */
+export type NotebookSection = {
   heading: string;
   body: string[];
   table?: TheoryTable;
@@ -80,10 +95,14 @@ export type Lesson = {
   goal: string;
   minutes: number;
   skills: Skill[];
-  theory: TheorySection[];
-  vocabulary: VocabularyItem[];
+  /** `checkpoint` fecha a unidade com o que ela ensinou. */
+  kind?: "lesson" | "checkpoint";
+  /** Palavras novas que entram na revisão espaçada. */
+  newWords: VocabularyItem[];
+  activities: Activity[];
+  /** O caderno: aberto só por quem quer entender o porquê. */
+  notebook?: NotebookSection[];
   task: LessonTask;
-  exercises: Exercise[];
 };
 
 export type Unit = {
@@ -102,7 +121,7 @@ export type UnitOutline = {
   number: number;
   title: string;
   goal: string;
-  /** Número de lições previstas na unidade. */
+  /** Lições previstas na unidade, incluindo o checkpoint. */
   lessons: number;
   available: boolean;
 };
