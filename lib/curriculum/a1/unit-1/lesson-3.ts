@@ -7,9 +7,21 @@ export const lesson3: Lesson = {
   subtitle: "Um, uma, o, a — e como o inglês faz plural",
   goal:
     "Escolher entre a, an e the pelo som da palavra, e formar o plural sem trocar o artigo errado.",
-  minutes: 15,
+  minutes: 12,
   skills: ["gramatica", "vocabulario", "leitura"],
-  theory: [
+  newWords: [
+    { term: "book", translation: "livro" },
+    { term: "car", translation: "carro" },
+    { term: "table", translation: "mesa" },
+    { term: "city", translation: "cidade" },
+    { term: "child", translation: "criança" },
+    { term: "woman", translation: "mulher" },
+    { term: "man", translation: "homem" },
+    { term: "hour", translation: "hora", note: "o h não é pronunciado" },
+    { term: "watch", translation: "relógio de pulso" },
+    { term: "umbrella", translation: "guarda-chuva" },
+  ],
+  notebook: [
     {
       heading: "a ou an: depende do som, não da letra",
       body: [
@@ -55,27 +67,10 @@ export const lesson3: Lesson = {
       },
     },
   ],
-  vocabulary: [
-    { term: "book", translation: "livro" },
-    { term: "car", translation: "carro" },
-    { term: "table", translation: "mesa" },
-    { term: "city", translation: "cidade" },
-    { term: "child", translation: "criança" },
-    { term: "woman", translation: "mulher" },
-    { term: "man", translation: "homem" },
-    { term: "hour", translation: "hora", note: "o h não é pronunciado" },
-    { term: "watch", translation: "relógio de pulso" },
-    { term: "umbrella", translation: "guarda-chuva" },
-  ],
-  task: {
-    title: "Olhe em volta e nomeie",
-    body:
-      "Escolha cinco objetos perto de você e diga cada um com o artigo certo em voz alta: “a chair”, “an eraser”, “the window”. Se errar o artigo, repita só a palavra com o som inicial até acertar.",
-  },
-  exercises: [
+  activities: [
     {
       kind: "choice",
-      id: "l3-e1",
+      id: "l3-a1",
       prompt: "I need ___ umbrella.",
       options: ["a", "an", "the"],
       answer: 1,
@@ -83,8 +78,8 @@ export const lesson3: Lesson = {
         "Umbrella começa com som de vogal, então an. A é para som de consoante.",
     },
     {
-      kind: "fill",
-      id: "l3-e2",
+      kind: "type",
+      id: "l3-a2",
       prompt: "She is ___ teacher.",
       answer: ["a"],
       explanation:
@@ -92,23 +87,23 @@ export const lesson3: Lesson = {
     },
     {
       kind: "choice",
-      id: "l3-e3",
+      id: "l3-a3",
       prompt: "___ sun is hot today.",
       options: ["A", "An", "The"],
       answer: 2,
-      explanation:
-        "Só existe um sol, e as duas pessoas sabem qual é: the sun.",
+      explanation: "Só existe um sol, e as duas pessoas sabem qual é: the sun.",
     },
     {
-      kind: "fill",
-      id: "l3-e4",
+      kind: "type",
+      id: "l3-a4",
       prompt: "There are three ___ (book) on the table.",
       answer: ["books"],
-      explanation: "Plural regular: book + s. Depois de número, sem artigo.",
+      explanation:
+        "Plural regular: book + s. Depois de número, sem artigo.",
     },
     {
       kind: "choice",
-      id: "l3-e5",
+      id: "l3-a5",
       prompt: "Qual é o plural de “city”?",
       options: ["citys", "cities", "cityes"],
       answer: 1,
@@ -116,16 +111,15 @@ export const lesson3: Lesson = {
         "city termina em consoante + y, então o y vira ies: cities.",
     },
     {
-      kind: "fill",
-      id: "l3-e6",
+      kind: "type",
+      id: "l3-a6",
       prompt: "Two ___ (child) are playing outside.",
       answer: ["children"],
-      explanation:
-        "Child é irregular: children. Não existe “childs”.",
+      explanation: "Child é irregular: children. Não existe “childs”.",
     },
     {
       kind: "choice",
-      id: "l3-e7",
+      id: "l3-a7",
       prompt: "___ hour is sixty minutes.",
       options: ["A", "An", "The"],
       answer: 1,
@@ -133,12 +127,52 @@ export const lesson3: Lesson = {
         "O h de hour é mudo, o som começa em vogal: an hour. A regra olha o som, não a letra.",
     },
     {
-      kind: "fill",
-      id: "l3-e8",
+      kind: "type",
+      id: "l3-a8",
       prompt: "I have two ___ (watch).",
       answer: ["watches"],
       explanation:
         "watch termina em ch, então entra es: watches. Sem o es, o som ficaria impossível de pronunciar.",
     },
+    {
+      kind: "build",
+      id: "l3-a9",
+      prompt: "Monte a frase: “O cachorro é pequeno.”",
+      bank: ["The", "dog", "is", "small", "A"],
+      answer: ["The", "dog", "is", "small"],
+      explanation:
+        "Aqui o cachorro já foi apresentado antes, então the: The dog is small.",
+    },
+    {
+      kind: "type",
+      id: "l3-a10",
+      prompt: "Traduza para o inglês: “Eles são professores.” (em geral)",
+      answer: ["they are teachers", "they're teachers"],
+      explanation:
+        "No plural genérico não entra artigo: they are teachers. “They are a teachers” é o erro clássico.",
+    },
+    {
+      kind: "choice",
+      id: "l3-a11",
+      prompt: "I have a dog. ___ dog is small.",
+      options: ["A", "An", "The"],
+      answer: 2,
+      explanation:
+        "Na segunda menção, a ou an viram the: The dog is small.",
+    },
+    {
+      kind: "build",
+      id: "l3-a12",
+      prompt: "Monte a frase: “Há três livros na mesa.”",
+      bank: ["There", "are", "three", "books", "on", "the", "table", "is"],
+      answer: ["There", "are", "three", "books", "on", "the", "table"],
+      explanation:
+        "Há com plural é there are; books é plural regular e the table é a mesa específica.",
+    },
   ],
+  task: {
+    title: "Olhe em volta e nomeie",
+    body:
+      "Escolha cinco objetos perto de você e diga cada um com o artigo certo em voz alta: “a chair”, “an eraser”, “the window”. Se errar o artigo, repita só a palavra com o som inicial até acertar.",
+  },
 };

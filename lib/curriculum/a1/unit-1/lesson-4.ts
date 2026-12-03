@@ -7,9 +7,21 @@ export const lesson4: Lesson = {
   subtitle: "Nome, idade, origem — e os números de 0 a 20",
   goal:
     "Se apresentar e apresentar outra pessoa em uma conversa curta, com nome, idade, origem e nacionalidade.",
-  minutes: 18,
+  minutes: 15,
   skills: ["gramatica", "vocabulario", "fala", "escuta"],
-  theory: [
+  newWords: [
+    { term: "nice to meet you", translation: "prazer em conhecer você" },
+    { term: "name", translation: "nome" },
+    { term: "age", translation: "idade" },
+    { term: "years old", translation: "anos de idade" },
+    { term: "country", translation: "país" },
+    { term: "city", translation: "cidade" },
+    { term: "nationality", translation: "nacionalidade" },
+    { term: "birthday", translation: "aniversário" },
+    { term: "to live", translation: "morar, viver" },
+    { term: "job", translation: "trabalho, profissão" },
+  ],
+  notebook: [
     {
       heading: "As quatro perguntas de uma apresentação",
       body: [
@@ -85,27 +97,10 @@ export const lesson4: Lesson = {
       ],
     },
   ],
-  vocabulary: [
-    { term: "nice to meet you", translation: "prazer em conhecer você" },
-    { term: "name", translation: "nome" },
-    { term: "age", translation: "idade" },
-    { term: "years old", translation: "anos de idade" },
-    { term: "country", translation: "país" },
-    { term: "city", translation: "cidade" },
-    { term: "nationality", translation: "nacionalidade" },
-    { term: "birthday", translation: "aniversário" },
-    { term: "to live", translation: "morar, viver" },
-    { term: "job", translation: "trabalho, profissão" },
-  ],
-  task: {
-    title: "Grave trinta segundos",
-    body:
-      "Grave no celular uma apresentação de trinta segundos com as quatro informações: nome, idade, origem e o que você faz. Ouça uma vez e conte quantas vezes esqueceu o verbo to be. Regrave corrigindo.",
-  },
-  exercises: [
+  activities: [
     {
-      kind: "fill",
-      id: "l4-e1",
+      kind: "type",
+      id: "l4-a1",
       prompt: "What ___ your name?",
       answer: ["is", "'s"],
       hint: "what's = what is",
@@ -114,7 +109,7 @@ export const lesson4: Lesson = {
     },
     {
       kind: "choice",
-      id: "l4-e2",
+      id: "l4-a2",
       prompt: "How old ___ you?",
       options: ["is", "are", "am"],
       answer: 1,
@@ -122,8 +117,8 @@ export const lesson4: Lesson = {
         "You pede are. A pergunta é How old are you?, e a resposta usa o mesmo verbo: I'm twenty-one.",
     },
     {
-      kind: "fill",
-      id: "l4-e3",
+      kind: "type",
+      id: "l4-a3",
       prompt: "Where ___ you from?",
       answer: ["are"],
       explanation:
@@ -131,7 +126,7 @@ export const lesson4: Lesson = {
     },
     {
       kind: "choice",
-      id: "l4-e4",
+      id: "l4-a4",
       prompt: "I'm from Brazil. I'm ___.",
       options: ["Brazilian", "Brazil", "Brasilian"],
       answer: 0,
@@ -139,16 +134,16 @@ export const lesson4: Lesson = {
         "A nacionalidade é Brazilian, com z, igual ao nome do país. Brazil é o lugar, não a pessoa.",
     },
     {
-      kind: "fill",
-      id: "l4-e5",
+      kind: "type",
+      id: "l4-a5",
       prompt: "She is from Japan. She is ___.",
       answer: ["japanese"],
       explanation:
-        "Japan → Japanese. Nacionalidade em inglês sempre com maiúscula: Japanese.",
+        "Japan vira Japanese. Nacionalidade em inglês sempre com maiúscula: Japanese.",
     },
     {
       kind: "choice",
-      id: "l4-e6",
+      id: "l4-a6",
       prompt: "“How old are you?” — “___”",
       options: [
         "I'm twenty-one.",
@@ -160,8 +155,8 @@ export const lesson4: Lesson = {
         "Idade usa to be, não have: I'm twenty-one. “I have ... years” é tradução literal do português e soa errado em inglês.",
     },
     {
-      kind: "fill",
-      id: "l4-e7",
+      kind: "type",
+      id: "l4-a7",
       prompt: "This is Ana. ___ name is Ana.",
       answer: ["her"],
       hint: "possessivo de she",
@@ -169,8 +164,8 @@ export const lesson4: Lesson = {
         "O possessivo de she é her: her name. His seria para um homem.",
     },
     {
-      kind: "fill",
-      id: "l4-e8",
+      kind: "type",
+      id: "l4-a8",
       prompt: "This is Lucas. ___ name is Lucas.",
       answer: ["his"],
       hint: "possessivo de he",
@@ -178,12 +173,43 @@ export const lesson4: Lesson = {
     },
     {
       kind: "choice",
-      id: "l4-e9",
+      id: "l4-a9",
       prompt: "Qual número é 17?",
       options: ["seventy", "seventeen", "seven"],
       answer: 1,
       explanation:
         "Seventeen é 17. Seventy é 70 e seven é 7 — cuidado com o final teen e ty na escuta.",
     },
+    {
+      kind: "build",
+      id: "l4-a10",
+      prompt: "Monte a resposta: “O prazer é meu.”",
+      bank: ["Nice", "to", "meet", "you", "too", "please"],
+      answer: ["Nice", "to", "meet", "you", "too"],
+      explanation:
+        "A resposta à apresentação é Nice to meet you too — o too fecha a frase.",
+    },
+    {
+      kind: "type",
+      id: "l4-a11",
+      prompt: "Traduza para o inglês: “Eu tenho 21 anos.”",
+      answer: ["i am twenty-one", "i'm twenty-one"],
+      explanation:
+        "Idade usa to be: I am twenty-one. Nunca “I have twenty-one years”.",
+    },
+    {
+      kind: "choice",
+      id: "l4-a12",
+      prompt: "My name ___ Ana.",
+      options: ["is", "are", "am"],
+      answer: 0,
+      explanation:
+        "My name é singular, então is: My name is Ana. Também vale “I'm Ana”.",
+    },
   ],
+  task: {
+    title: "Grave trinta segundos",
+    body:
+      "Grave no celular uma apresentação de trinta segundos com as quatro informações: nome, idade, origem e o que você faz. Ouça uma vez e conte quantas vezes esqueceu o verbo to be. Regrave corrigindo.",
+  },
 };
