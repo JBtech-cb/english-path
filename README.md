@@ -21,6 +21,16 @@ Currículo próprio (A1 → B2) em situações reais — dia a dia e trabalho �
 5. **Sessões curtas e diárias** — 3, 10 ou 20 minutos, cabendo no ônibus e no intervalo.
 6. **Gramática depois do erro** — a explicação aparece em uma ou duas linhas, na hora da correção.
 
+## Como a revisão espaçada funciona
+
+Cada atividade de uma lição fechada entra na fila com um degrau de 1 a 5. O degrau vira o intervalo até a volta: 1, 3, 7, 16 e 35 dias.
+
+- **Acertou de primeira na lição:** degrau 1, volta amanhã.
+- **Acertou na revisão:** sobe um degrau, e o intervalo cresce.
+- **Errou, na lição ou na revisão:** volta para o degrau 1, com o lapso somado, e aparece na frente da fila.
+
+A sessão de `/revisao` pega só o que venceu hoje, no máximo 10 itens, e não repete a mesma frase. A trilha mostra o aviso quando há fila, e cada resposta reagenda o próprio item na hora — fechar no meio não perde nada. Tudo fica no `localStorage` (`english-path:progress:v1`), junto com as lições e os dias estudados.
+
 ## Como é uma sessão
 
 | Modo | Tempo | O que tem |
@@ -54,7 +64,7 @@ Funcionalidades entregues até o dia 24:
 
 24 dias (4 semanas × 6, com um dia de descanso por semana). Cada dia entrega uma parte do motor e conteúdo novo, em commits próprios.
 
-Dias 1 e 2 já estão no ar: base do site, tema, modelo de dados do currículo e a unidade 1 do A1.
+Dias 1 a 5 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone — e a revisão espaçada, com fila do dia em `/revisao`.
 
 ### Semana 1 — o motor interativo
 
