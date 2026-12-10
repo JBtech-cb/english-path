@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { loadProgress, streakDays, type Progress } from "@/lib/progress";
+import { countDue } from "@/lib/review";
 import type { TrailStep, TrailUnit } from "@/lib/path";
 
 type Status = "done" | "current" | "locked";
@@ -11,6 +12,7 @@ const emptyProgress: Progress = {
   version: 1,
   lessons: {},
   days: [],
+  reviews: {},
 };
 
 function CheckIcon({ className = "h-5 w-5" }: { className?: string }) {
@@ -65,6 +67,7 @@ export function Trail({ units }: { units: TrailUnit[] }) {
   const current = nextIndex >= 0 ? steps[nextIndex] : undefined;
   const streak = streakDays(saved.days);
   const percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+  const due = countDue(saved);
 
   function statusOf(step: TrailStep): Status {
     if (saved.lessons[step.key]) return "done";
@@ -112,6 +115,25 @@ export function Trail({ units }: { units: TrailUnit[] }) {
             style={{ width: `${percent}%` }}
           />
         </div>
+
+        {due > 0 ? (
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border-2 border-sun bg-sun-soft p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-mono text-[0.65rem] uppercase tracking-wider text-sun-dark">
+                revisão de hoje
+              </p>
+              <p className="mt-1 text-[0.95rem] leading-relaxed">
+                {due === 1
+                  ? "1 frase voltou e está esperando."
+                  : `${due} frases voltaram e estão esperando.`}{" "}
+                <span className="text-muted">São três minutos.</span>
+              </p>
+            </div>
+            <Link href="/revisao" className="btn-solid shrink-0 px-5 py-2.5 text-[0.85rem]">
+              Revisar agora
+            </Link>
+          </div>
+        ) : null}
 
         {current ? (
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
