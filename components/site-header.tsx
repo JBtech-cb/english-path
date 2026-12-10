@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { firstLessonHref, navLinks, siteConfig } from "@/lib/site";
+import { navLinks, siteConfig, trailHref } from "@/lib/site";
 
 export function SiteHeader() {
   return (
@@ -27,10 +27,10 @@ export function SiteHeader() {
         </nav>
 
         <Link
-          href={firstLessonHref}
+          href={trailHref}
           className="btn-solid px-4 py-2 text-[0.8rem]"
         >
-          Começar pelo A1
+          Abrir a trilha
         </Link>
       </div>
     </header>

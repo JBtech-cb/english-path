@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site";
 
 const footerLinks = [
@@ -8,6 +11,11 @@ const footerLinks = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+
+  // A lição ocupa a tela inteira: sem rodapé, sem rolagem.
+  if (/^\/curriculo\/[^/]+\/[^/]+\/[^/]+\/?$/.test(pathname)) return null;
+
   return (
     <footer className="border-t border-line">
       <div className="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-end sm:justify-between">
@@ -33,7 +41,7 @@ export function SiteFooter() {
         </nav>
 
         <p className="font-mono text-[0.7rem] leading-relaxed text-muted">
-          conteúdo próprio, 24 unidades
+conteúdo próprio, 24 unidades
         </p>
       </div>
     </footer>
