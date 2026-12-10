@@ -5,17 +5,30 @@ export type LessonRecord = {
   doneAt: number;
 };
 
+export type ReviewRecord = {
+  /** Degrau do intervalo de 1, 3, 7, 16 e 35 dias. */
+  step: number;
+  /** Quando o item volta, em meia-noite local (milissegundos). */
+  due: number;
+  /** Quantas vezes o item já foi errado. */
+  lapses: number;
+  /** Última vez que apareceu, para não repetir na mesma sessão. */
+  seenAt?: number;
+};
+
 export type Progress = {
   version: 1;
   lessons: Record<string, LessonRecord>;
   /** Dias com pelo menos uma lição fechada, no formato aaaa-mm-dd. */
   days: string[];
+  /** Fila da revisão espaçada: chave da atividade → quando ela volta. */
+  reviews: Record<string, ReviewRecord>;
 };
 
 const STORAGE_KEY = "english-path:progress:v1";
 
 function emptyProgress(): Progress {
-  return { version: 1, lessons: {}, days: [] };
+  return { version: 1, lessons: {}, days: [], reviews: {} };
 }
 
 export function lessonKey(level: string, unitSlug: string, lessonSlug: string) {
@@ -36,13 +49,14 @@ export function loadProgress(): Progress {
       version: 1,
       lessons: parsed.lessons ?? {},
       days: Array.isArray(parsed.days) ? parsed.days : [],
+      reviews: parsed.reviews ?? {},
     };
   } catch {
     return emptyProgress();
   }
 }
 
-function saveProgress(progress: Progress) {
+export function saveProgress(progress: Progress) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
   } catch {
@@ -50,11 +64,25 @@ function saveProgress(progress: Progress) {
   }
 }
 
-function isoDay(date: Date) {
+export function isoDay(date: Date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
+}
+
+/** Meia-noite de hoje, em milissegundos: a revisão conta por dia, não por hora. */
+export function startOfToday(now = new Date()) {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+}
+
+/** Marca o dia de hoje como dia estudado (lição ou revisão). */
+export function markDay(progress: Progress, now = new Date()) {
+  const today = isoDay(now);
+  if (!progress.days.includes(today)) {
+    progress.days.push(today);
+    progress.days.sort();
+  }
 }
 
 export function recordLesson(key: string, best: number, total: number) {
@@ -67,11 +95,7 @@ export function recordLesson(key: string, best: number, total: number) {
     doneAt: Date.now(),
   };
 
-  const today = isoDay(new Date());
-  if (!progress.days.includes(today)) {
-    progress.days.push(today);
-    progress.days.sort();
-  }
+  markDay(progress);
 
   saveProgress(progress);
 }
