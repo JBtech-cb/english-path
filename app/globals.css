@@ -26,39 +26,47 @@
     @apply mx-auto w-full max-w-page px-5 sm:px-8;
   }
 
-  /* rotulo pequeno: mono, minusculo, sem caixa alta */
+  /* rótulo pequeno: mono, minúsculo, sem caixa alta */
   .label {
     @apply font-mono text-[0.7rem] leading-none text-muted;
   }
 
   .panel {
-    @apply border border-line bg-surface;
-    border-radius: 5px;
+    @apply border-2 border-line bg-surface;
+    border-radius: 1.25rem;
   }
 
-  /* marca-texto: so funciona como destaque dentro de uma linha de texto */
+  /* marca-texto: só funciona como destaque dentro de uma linha de texto */
   .mark {
     @apply bg-marker px-1;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
 
-  /* a lacuna de exercicio de completar */
+  /* a lacuna de exercício de completar */
   .blank {
     @apply inline-block min-w-[3.5rem] border-b border-dashed border-ink/40 align-baseline;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium transition;
-    border-radius: 4px;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.95rem] font-semibold transition;
   }
 
   .btn-solid {
-    @apply btn bg-ink text-paper hover:bg-ink/85;
+    @apply btn bg-leaf text-white hover:bg-leaf-dark;
   }
 
   .btn-outline {
-    @apply btn border border-ink/25 text-ink hover:border-ink;
+    @apply btn border-2 border-ink/15 bg-surface text-ink hover:border-ink/40;
+  }
+
+  /* cartão de conteúdo: mais macio que o panel, para blocos que precisam se destacar */
+  .card {
+    @apply rounded-2xl border-2 border-line bg-surface;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[0.65rem] uppercase tracking-wide;
   }
 
   .rows > * {

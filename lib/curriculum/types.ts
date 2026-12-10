@@ -55,7 +55,36 @@ export type TypeActivity = ActivityBase & {
   answer: string[];
 };
 
-export type Activity = ChoiceActivity | BuildActivity | TypeActivity;
+/**
+ * Ouvir o áudio e escrever o que ouviu. A comparação é a mesma de `type`,
+ * então pontuação, contração escrita e maiúscula não são erro.
+ */
+export type DictationActivity = ActivityBase & {
+  kind: "dictation";
+  /** O que toca no áudio, em inglês. */
+  audio: string;
+  /** Formas aceitas para a transcrição. */
+  answer: string[];
+};
+
+/**
+ * Falar a frase no microfone. O navegador transcreve o que ouviu, e a
+ * comparação aceita uma parte das palavras — transcrição nunca é exata.
+ */
+export type SpeakActivity = ActivityBase & {
+  kind: "speak";
+  /** A frase que a pessoa precisa falar. */
+  audio: string;
+  /** Parte das palavras que precisa sair para contar como certa (0–1). */
+  minMatch?: number;
+};
+
+export type Activity =
+  | ChoiceActivity
+  | BuildActivity
+  | TypeActivity
+  | DictationActivity
+  | SpeakActivity;
 
 export type VocabularyItem = {
   term: string;

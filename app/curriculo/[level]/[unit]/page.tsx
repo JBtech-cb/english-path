@@ -100,6 +100,13 @@ export default async function UnitPage({ params }: Params) {
               />
             </div>
 
+            <Link
+              href="/trilha"
+              className="btn-outline mt-4 w-full px-4 py-2.5 text-[0.8rem]"
+            >
+              Ver esta fase na trilha
+            </Link>
+
             <div className="panel mt-4 p-6">
               <p className="label">objetivo da unidade</p>
               <p className="mt-3 text-[0.95rem] leading-relaxed">{unit.goal}</p>
