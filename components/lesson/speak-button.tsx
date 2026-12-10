@@ -84,7 +84,7 @@ export function SpeakButton({
           />
         ) : (
           <path
-            d="M15.3 9.2a4.4 4.4 0 0 1 0 5.6"
+            d="M15.3 9.2a4 4 0 0 1 0 5.6"
             stroke="currentColor"
             strokeWidth="1.8"
             strokeLinecap="round"
