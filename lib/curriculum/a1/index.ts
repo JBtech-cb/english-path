@@ -2,17 +2,9 @@ import type { LevelOutline, UnitOutline } from "@/lib/curriculum/types";
 import { unit1 } from "./unit-1";
 import { unit2 } from "./unit-2";
 import { unit3 } from "./unit-3";
+import { unit4 } from "./unit-4";
 
 const plannedUnits: UnitOutline[] = [
-  {
-    slug: "unidade-4",
-    number: 4,
-    title: "Food and shopping",
-    goal:
-      "Pedir comida e bebida, falar de quantidade com some, any, much e many, e entender preço no balcão.",
-    lessons: 4,
-    available: false,
-  },
   {
     slug: "unidade-5",
     number: 5,
@@ -49,5 +41,11 @@ export const a1Outline: LevelOutline = {
   label: "Iniciante",
   summary:
     "Primeiras frases, presente simples e o vocabulário do dia a dia: casa, trabalho, comida e tempo.",
-  units: [outline(unit1), outline(unit2), outline(unit3), ...plannedUnits],
+  units: [
+    outline(unit1),
+    outline(unit2),
+    outline(unit3),
+    outline(unit4),
+    ...plannedUnits,
+  ],
 };
