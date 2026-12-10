@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { writtenContent } from "@/lib/curriculum";
-import { curriculumTotals, firstLessonHref, levels } from "@/lib/site";
+import { curriculumTotals, firstLessonHref, levels, trailHref } from "@/lib/site";
 
 const steps = [
   {
@@ -9,7 +9,7 @@ const steps = [
   },
   {
     title: "Atividades curtas, corrigidas na hora",
-    body: "Montar a frase, completar digitando e escolher pelo sentido. Errar não bloqueia: a errada volta no fim da lição e depois na revisão.",
+    body: "Montar a frase, completar digitando e escolher pelo sentido. Errar não bloqueia: aparece a explicação do erro e você escolhe entre tentar de novo ou reler a explicação.",
   },
   {
     title: "O vocabulário volta depois",
@@ -45,8 +45,8 @@ export default function HomePage() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href={firstLessonHref} className="btn-solid">
-                Começar pelo A1
+              <Link href={trailHref} className="btn-solid">
+                Abrir a trilha
               </Link>
               <Link href="#como-funciona" className="btn-outline">
                 Ver como cada lição funciona
@@ -245,8 +245,8 @@ export default function HomePage() {
                 palavra ficam salvas aqui no navegador. Sem conta para criar.
               </p>
             </div>
-            <Link href={firstLessonHref} className="btn-solid shrink-0">
-              Abrir a primeira lição
+            <Link href={trailHref} className="btn-solid shrink-0">
+              Abrir a trilha
             </Link>
           </div>
         </div>
