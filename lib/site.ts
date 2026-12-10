@@ -11,12 +11,14 @@ export type NavLink = {
 };
 
 export const navLinks: NavLink[] = [
+  { label: "Trilha", href: "/trilha" },
   { label: "Currículo", href: "/curriculo" },
   { label: "Como funciona", href: "/#como-funciona" },
   { label: "Progresso", href: "/#progresso" },
 ];
 
 export const firstLessonHref = "/curriculo/a1/unidade-1/licao-1";
+export const trailHref = "/trilha";
 
 export type Level = {
   code: "A1" | "A2" | "B1" | "B2";
