@@ -25,7 +25,9 @@ export type Progress = {
   reviews: Record<string, ReviewRecord>;
 };
 
-const STORAGE_KEY = "english-path:progress:v1";
+export const PROGRESS_STORAGE_KEY = "english-path:progress:v1";
+
+const STORAGE_KEY = PROGRESS_STORAGE_KEY;
 
 function emptyProgress(): Progress {
   return { version: 1, lessons: {}, days: [], reviews: {} };
@@ -54,6 +56,82 @@ export function loadProgress(): Progress {
   } catch {
     return emptyProgress();
   }
+}
+
+/** Lê um texto salvo (cópia de segurança) e devolve um progresso válido. */
+export function parseProgress(raw: string): Progress | null {
+  try {
+    const parsed = JSON.parse(raw) as Partial<Progress>;
+    if (!parsed || parsed.version !== 1) return null;
+
+    return {
+      version: 1,
+      lessons: parsed.lessons ?? {},
+      days: Array.isArray(parsed.days) ? parsed.days.filter((day) => typeof day === "string") : [],
+      reviews: parsed.reviews ?? {},
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Junta duas cópias sem perder o melhor de cada lição: serve para importar. */
+export function mergeProgress(base: Progress, incoming: Progress): Progress {
+  const lessons: Progress["lessons"] = { ...base.lessons };
+
+  for (const [key, record] of Object.entries(incoming.lessons)) {
+    const previous = lessons[key];
+    if (!previous) {
+      lessons[key] = record;
+      continue;
+    }
+    lessons[key] = {
+      best: Math.max(previous.best, record.best),
+      total: Math.max(previous.total, record.total),
+      doneAt: Math.max(previous.doneAt, record.doneAt),
+    };
+  }
+
+  const reviews: Progress["reviews"] = { ...base.reviews };
+  for (const [key, record] of Object.entries(incoming.reviews)) {
+    const previous = reviews[key];
+    if (!previous) {
+      reviews[key] = record;
+      continue;
+    }
+    reviews[key] = {
+      step: Math.max(previous.step, record.step),
+      due: Math.max(previous.due, record.due),
+      lapses: Math.max(previous.lapses, record.lapses),
+      seenAt: Math.max(previous.seenAt ?? 0, record.seenAt ?? 0),
+    };
+  }
+
+  return {
+    version: 1,
+    lessons,
+    days: Array.from(new Set([...base.days, ...incoming.days])).sort(),
+    reviews,
+  };
+}
+
+/** Texto para baixar como cópia de segurança do progresso. */
+export function exportProgress(now = new Date()) {
+  return JSON.stringify(
+    { ...loadProgress(), exportedAt: now.toISOString() },
+    null,
+    2,
+  );
+}
+
+/** Restaura uma cópia: junta com o que já existe e salva. */
+export function importProgress(raw: string) {
+  const incoming = parseProgress(raw);
+  if (!incoming) return null;
+
+  const merged = mergeProgress(loadProgress(), incoming);
+  saveProgress(merged);
+  return merged;
 }
 
 export function saveProgress(progress: Progress) {
