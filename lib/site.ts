@@ -15,7 +15,7 @@ export const navLinks: NavLink[] = [
   { label: "Revisão", href: "/revisao" },
   { label: "Currículo", href: "/curriculo" },
   { label: "Como funciona", href: "/#como-funciona" },
-  { label: "Progresso", href: "/#progresso" },
+  { label: "Progresso", href: "/progresso" },
 ];
 
 export const firstLessonHref = "/curriculo/a1/unidade-1/licao-1";
