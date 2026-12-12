@@ -8,9 +8,10 @@ Currículo próprio (A1 → B2) em situações reais — dia a dia e trabalho �
 
 - Next.js (App Router) + TypeScript
 - Tailwind CSS
-- Zustand com persist (progresso no navegador, sem back-end na v1)
+- Progresso no `localStorage` (sem back-end na v1), com cópia de segurança em JSON
 - Conteúdo do currículo em TypeScript puro
 - Voz: Web Speech API (síntese para o áudio, reconhecimento para a fala), com gravação como alternativa
+- PWA: `manifest.webmanifest` + service worker próprio, sem biblioteca extra
 
 ## Método
 
@@ -30,6 +31,15 @@ Cada atividade de uma lição fechada entra na fila com um degrau de 1 a 5. O de
 - **Errou, na lição ou na revisão:** volta para o degrau 1, com o lapso somado, e aparece na frente da fila.
 
 A sessão de `/revisao` pega só o que venceu hoje, no máximo 10 itens, e não repete a mesma frase. A trilha mostra o aviso quando há fila, e cada resposta reagenda o próprio item na hora — fechar no meio não perde nada. Tudo fica no `localStorage` (`english-path:progress:v1`), junto com as lições e os dias estudados.
+
+## Progresso, app instalável e publicação
+
+O progresso não sai do aparelho: lições fechadas, dias estudados, acertos de primeira e a fila da revisão ficam no `localStorage`, na chave `english-path:progress:v1`. A tela `/progresso` mostra sequência, lições concluídas, precisão e o que volta em cada um dos próximos dias.
+
+- **Cópia de segurança:** “Baixar cópia” gera um JSON com tudo. “Restaurar cópia” junta o arquivo com o que já existe — não apaga nada, só mantém o melhor de cada lição.
+- **Instalar no celular:** o `manifest.webmanifest` e os ícones em `public/icons` deixam o app abrir em tela cheia. No Android, o botão “Instalar no aparelho” aparece quando o navegador libera; no iPhone, use Compartilhar → Adicionar à Tela de Início.
+- **Offline:** o service worker (`public/sw.js`) guarda a casca do app — home, trilha, revisão e progresso — e os arquivos estáticos. Depois da primeira visita, as telas abrem sem internet.
+- **Publicação:** o site é um app Next.js comum. Na Vercel, importe o repositório, mantenha o preset “Next.js” e publique; não há variável de ambiente para configurar.
 
 ## Como é uma sessão
 
@@ -64,7 +74,7 @@ Funcionalidades entregues até o dia 24:
 
 24 dias (4 semanas × 6, com um dia de descanso por semana). Cada dia entrega uma parte do motor e conteúdo novo, em commits próprios.
 
-Dias 1 a 5 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone — e a revisão espaçada, com fila do dia em `/revisao`.
+Dias 1 a 6 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, e o progresso salvo no aparelho com app instalável e offline.
 
 ### Semana 1 — o motor interativo
 
@@ -116,4 +126,12 @@ Os 24 dias entregam um A2 funcional, com o A1 completo em atividades e o começo
 
 ## Fora de escopo (v1)
 
-Back-end próprio, pagamentos, login obrigatório, app nativo, correção por IA.
+Back-end próprio, pagamentos, login obrigatório, app nativo, correção por IA, hospedagem paga.
+
+## Publicar na Vercel
+
+1. Abra <https://vercel.com/new> e escolha o repositório `JBtech-cb/english-path`.
+2. Mantenha o preset **Next.js**, a pasta raiz e o comando `npm run build`.
+3. Clique em **Deploy**. O link sai no formato `english-path-…vercel.app`.
+
+O repositório inclui o `package-lock.json`, então a Vercel instala com `npm ci`. Nenhuma variável de ambiente é necessária: o progresso fica no navegador e não há back-end.
