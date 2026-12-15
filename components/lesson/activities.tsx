@@ -4,11 +4,18 @@ import type {
   Activity,
   BuildActivity,
   ChoiceActivity,
+  ContextActivity,
   DictationActivity,
+  OrderActivity,
   SpeakActivity,
   TypeActivity,
 } from "@/lib/curriculum/types";
-import { isBuildCorrect, matchesAnswer, speechMatch } from "@/lib/lesson-check";
+import {
+  isBuildCorrect,
+  matchesAnswer,
+  normalizeAnswer,
+  speechMatch,
+} from "@/lib/lesson-check";
 import { SpeakPractice } from "./pronunciation";
 import { SpeakButton } from "./speak-button";
 
@@ -18,6 +25,8 @@ export const activityKindLabel: Record<Activity["kind"], string> = {
   type: "complete digitando",
   dictation: "ouça e escreva",
   speak: "fale no microfone",
+  order: "ordene a conversa",
+  context: "responda em contexto",
 };
 
 export type Draft =
@@ -25,13 +34,19 @@ export type Draft =
   | { kind: "build"; picked: number[] }
   | { kind: "type"; value: string }
   | { kind: "dictation"; value: string }
-  | { kind: "speak"; heard: string | null };
+  | { kind: "speak"; heard: string | null }
+  | { kind: "order"; picked: number[]; size: number }
+  | { kind: "context"; value: string };
 
 export function emptyDraft(activity: Activity): Draft {
   if (activity.kind === "choice") return { kind: "choice", selected: null };
   if (activity.kind === "build") return { kind: "build", picked: [] };
   if (activity.kind === "dictation") return { kind: "dictation", value: "" };
   if (activity.kind === "speak") return { kind: "speak", heard: null };
+  if (activity.kind === "order") {
+    return { kind: "order", picked: [], size: activity.bank.length };
+  }
+  if (activity.kind === "context") return { kind: "context", value: "" };
   return { kind: "type", value: "" };
 }
 
@@ -39,6 +54,9 @@ export function draftReady(draft: Draft) {
   if (draft.kind === "choice") return draft.selected !== null;
   if (draft.kind === "build") return draft.picked.length > 0;
   if (draft.kind === "speak") return Boolean(draft.heard?.trim());
+  if (draft.kind === "order") {
+    return draft.size > 0 && draft.picked.length === draft.size;
+  }
   return draft.value.trim().length > 0;
 }
 
@@ -62,6 +80,16 @@ export function draftCorrect(activity: Activity, draft: Draft) {
     if (!draft.heard?.trim()) return false;
     return speechMatch(activity.audio, draft.heard, activity.minMatch ?? 0.7).ok;
   }
+  if (activity.kind === "order" && draft.kind === "order") {
+    if (draft.picked.length !== draft.size) return false;
+    const given = draft.picked
+      .map((token) => activity.bank[token])
+      .join(" ");
+    return normalizeAnswer(given) === normalizeAnswer(activity.answer.join(" "));
+  }
+  if (activity.kind === "context" && draft.kind === "context") {
+    return matchesAnswer(activity.answer, draft.value);
+  }
   return false;
 }
 
@@ -70,10 +98,13 @@ export function draftCorrect(activity: Activity, draft: Draft) {
  * atividades de escolha toca a opção certa (ou a frase montada com ela).
  */
 export function spokenSentence(activity: Activity): string {
-  if (activity.kind === "build") return activity.answer.join(" ");
+  if (activity.kind === "build" || activity.kind === "order") {
+    return activity.answer.join(" ");
+  }
   if (activity.kind === "dictation" || activity.kind === "speak") {
     return activity.audio;
   }
+  if (activity.kind === "context") return activity.context;
 
   if (activity.kind === "choice") {
     const option = activity.options[activity.answer];
@@ -92,7 +123,10 @@ export function answerText(activity: Activity): string {
   if (activity.kind === "type") return activity.answer[0];
   if (activity.kind === "dictation") return activity.answer[0];
   if (activity.kind === "speak") return activity.audio;
-  if (activity.kind === "build") return activity.answer.join(" ");
+  if (activity.kind === "build" || activity.kind === "order") {
+    return activity.answer.join(" ");
+  }
+  if (activity.kind === "context") return activity.answer[0];
   return activity.options[activity.answer];
 }
 
@@ -147,6 +181,26 @@ export function ActivityView({ activity, draft, locked, onDraft }: ViewProps) {
   if (activity.kind === "speak" && draft.kind === "speak") {
     return (
       <SpeakView
+        activity={activity}
+        draft={draft}
+        locked={locked}
+        onDraft={onDraft}
+      />
+    );
+  }
+  if (activity.kind === "order" && draft.kind === "order") {
+    return (
+      <OrderView
+        activity={activity}
+        draft={draft}
+        locked={locked}
+        onDraft={onDraft}
+      />
+    );
+  }
+  if (activity.kind === "context" && draft.kind === "context") {
+    return (
+      <ContextView
         activity={activity}
         draft={draft}
         locked={locked}
@@ -383,6 +437,137 @@ function DictationView({
         autoComplete="off"
         spellCheck={false}
         placeholder="escreva em inglês o que você ouviu"
+        className="mt-4 w-full rounded-xl border-2 border-line bg-surface px-4 py-3 font-mono text-[1.05rem] text-ink outline-none transition placeholder:text-muted/60 focus:border-ink disabled:opacity-70"
+      />
+    </div>
+  );
+}
+
+function OrderView({
+  activity,
+  draft,
+  locked,
+  onDraft,
+}: ViewProps & {
+  activity: OrderActivity;
+  draft: { kind: "order"; picked: number[]; size: number };
+}) {
+  const right = locked && draftCorrect(activity, draft);
+  const pickedClass = locked
+    ? right
+      ? "border-leaf bg-leaf-soft"
+      : "border-pen bg-pen/10"
+    : "border-ink bg-paper";
+
+  return (
+    <div>
+      <p className="text-[1.15rem] font-medium leading-snug tracking-tight sm:text-[1.35rem]">
+        {activity.prompt}
+      </p>
+
+      <ol
+        aria-label="seu diálogo"
+        className="mt-5 min-h-[4rem] space-y-2 rounded-2xl border-2 border-dashed border-line bg-surface p-3"
+      >
+        {draft.picked.length === 0 ? (
+          <li className="font-mono text-[0.7rem] uppercase tracking-wide text-muted">
+            toque nas falas, na ordem
+          </li>
+        ) : (
+          draft.picked.map((token, order) => (
+            <li key={`${token}-${order}`}>
+              <button
+                type="button"
+                disabled={locked}
+                onClick={() =>
+                  onDraft({
+                    kind: "order",
+                    size: draft.size,
+                    picked: draft.picked.filter(
+                      (_, position) => position !== order,
+                    ),
+                  })
+                }
+                className={`flex w-full items-start gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-left text-[0.95rem] leading-snug transition ${pickedClass}`}
+              >
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-[0.7rem] text-paper">
+                  {order + 1}
+                </span>
+                <span>{activity.bank[token]}</span>
+              </button>
+            </li>
+          ))
+        )}
+      </ol>
+
+      <div className="mt-4 flex flex-col gap-2">
+        {activity.bank.map((line, index) => {
+          const used = draft.picked.includes(index);
+
+          return (
+            <button
+              key={`${line}-${index}`}
+              type="button"
+              disabled={locked || used}
+              onClick={() =>
+                onDraft({
+                  kind: "order",
+                  size: draft.size,
+                  picked: [...draft.picked, index],
+                })
+              }
+              className={`rounded-2xl border-2 px-3.5 py-2.5 text-left text-[0.95rem] leading-snug transition ${
+                used
+                  ? "border-line bg-line/40 text-line"
+                  : "border-line bg-surface text-ink hover:border-ink"
+              }`}
+            >
+              {line}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function ContextView({
+  activity,
+  draft,
+  locked,
+  onDraft,
+}: ViewProps & {
+  activity: ContextActivity;
+  draft: { kind: "context"; value: string };
+}) {
+  return (
+    <div>
+      <p className="text-[1.15rem] font-medium leading-snug tracking-tight sm:text-[1.35rem]">
+        {activity.prompt}
+      </p>
+
+      <div className="mt-4 rounded-2xl rounded-tl-sm border-2 border-line bg-paper px-4 py-3">
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-mono text-[0.65rem] uppercase tracking-wider text-muted">
+            você ouve
+          </p>
+          <SpeakButton text={activity.context} label="ouvir a fala" />
+        </div>
+        <p className="mt-1.5 font-display text-[1.1rem] font-medium leading-snug tracking-tight sm:text-[1.25rem]">
+          {activity.context}
+        </p>
+      </div>
+
+      <input
+        value={draft.value}
+        onChange={(event) =>
+          onDraft({ kind: "context", value: event.target.value })
+        }
+        disabled={locked}
+        aria-label="sua resposta"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder="responda em inglês"
         className="mt-4 w-full rounded-xl border-2 border-line bg-surface px-4 py-3 font-mono text-[1.05rem] text-ink outline-none transition placeholder:text-muted/60 focus:border-ink disabled:opacity-70"
       />
     </div>
