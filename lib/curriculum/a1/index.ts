@@ -3,17 +3,9 @@ import { unit1 } from "./unit-1";
 import { unit2 } from "./unit-2";
 import { unit3 } from "./unit-3";
 import { unit4 } from "./unit-4";
+import { unit5 } from "./unit-5";
 
 const plannedUnits: UnitOutline[] = [
-  {
-    slug: "unidade-5",
-    number: 5,
-    title: "Getting around",
-    goal:
-      "Pedir informação, dar direções e falar do que você consegue fazer com can.",
-    lessons: 4,
-    available: false,
-  },
   {
     slug: "unidade-6",
     number: 6,
@@ -46,6 +38,7 @@ export const a1Outline: LevelOutline = {
     outline(unit2),
     outline(unit3),
     outline(unit4),
+    outline(unit5),
     ...plannedUnits,
   ],
 };
