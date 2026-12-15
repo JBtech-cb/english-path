@@ -68,6 +68,30 @@ export type DictationActivity = ActivityBase & {
 };
 
 /**
+ * Ordenar as falas de um diálogo. `bank` traz as falas embaralhadas e
+ * `answer` é o diálogo na ordem certa.
+ */
+export type OrderActivity = ActivityBase & {
+  kind: "order";
+  /** Falas do diálogo fora de ordem. */
+  bank: string[];
+  /** O diálogo na ordem certa, fala por fala. */
+  answer: string[];
+};
+
+/**
+ * Responder em contexto: mostra a fala de outra pessoa e você escreve a
+ * próxima. A comparação é a mesma de `type`.
+ */
+export type ContextActivity = ActivityBase & {
+  kind: "context";
+  /** O que a outra pessoa disse, em inglês. Também é o áudio da atividade. */
+  context: string;
+  /** Formas aceitas para a sua resposta. */
+  answer: string[];
+};
+
+/**
  * Falar a frase no microfone. O navegador transcreve o que ouviu, e a
  * comparação aceita uma parte das palavras — transcrição nunca é exata.
  */
@@ -84,7 +108,9 @@ export type Activity =
   | BuildActivity
   | TypeActivity
   | DictationActivity
-  | SpeakActivity;
+  | SpeakActivity
+  | OrderActivity
+  | ContextActivity;
 
 export type VocabularyItem = {
   term: string;
