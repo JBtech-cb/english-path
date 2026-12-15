@@ -53,7 +53,9 @@ Cada unidade tem 3 lições + 1 checkpoint. O checkpoint usa a unidade em format
 
 ## Tipos de atividade
 
-Montar a frase com banco de palavras · completar digitando · escolher pelo sentido · ouvir e escrever (ditado) · ouvir e escolher · falar no microfone · ligar pares · ordenar o diálogo · achar o erro · responder em contexto.
+Montar a frase com banco de palavras · completar digitando · escolher pelo sentido · ouvir e escrever (ditado) · falar no microfone · ordenar o diálogo · responder em contexto.
+
+Os dois últimos são diálogos interativos: em **ordenar o diálogo** (`order`) as falas de uma conversa aparecem embaralhadas e você toca nelas na ordem certa; em **responder em contexto** (`context`) você ouve a fala da outra pessoa e escreve a resposta que vem a seguir.
 
 ## Escopo
 
@@ -74,7 +76,7 @@ Funcionalidades entregues até o dia 24:
 
 24 dias (4 semanas × 6, com um dia de descanso por semana). Cada dia entrega uma parte do motor e conteúdo novo, em commits próprios.
 
-Dias 1 a 6 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, e o progresso salvo no aparelho com app instalável e offline.
+Dias 1 a 6 e o dia 8 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, o progresso salvo no aparelho com app instalável e offline, e a unidade 5 do A1 com diálogos interativos.
 
 ### Semana 1 — o motor interativo
 
