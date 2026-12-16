@@ -8,6 +8,7 @@ import type {
   DictationActivity,
   OrderActivity,
   SpeakActivity,
+  TransformActivity,
   TypeActivity,
 } from "@/lib/curriculum/types";
 import {
@@ -27,6 +28,16 @@ export const activityKindLabel: Record<Activity["kind"], string> = {
   speak: "fale no microfone",
   order: "ordene a conversa",
   context: "responda em contexto",
+  transform: "transforme a frase",
+};
+
+export const transformTargetLabel: Record<
+  TransformActivity["target"],
+  string
+> = {
+  affirmative: "afirmativa",
+  negative: "negativa",
+  question: "pergunta",
 };
 
 export type Draft =
@@ -36,7 +47,8 @@ export type Draft =
   | { kind: "dictation"; value: string }
   | { kind: "speak"; heard: string | null }
   | { kind: "order"; picked: number[]; size: number }
-  | { kind: "context"; value: string };
+  | { kind: "context"; value: string }
+  | { kind: "transform"; value: string };
 
 export function emptyDraft(activity: Activity): Draft {
   if (activity.kind === "choice") return { kind: "choice", selected: null };
@@ -47,6 +59,9 @@ export function emptyDraft(activity: Activity): Draft {
     return { kind: "order", picked: [], size: activity.bank.length };
   }
   if (activity.kind === "context") return { kind: "context", value: "" };
+  if (activity.kind === "transform") {
+    return { kind: "transform", value: "" };
+  }
   return { kind: "type", value: "" };
 }
 
@@ -90,6 +105,9 @@ export function draftCorrect(activity: Activity, draft: Draft) {
   if (activity.kind === "context" && draft.kind === "context") {
     return matchesAnswer(activity.answer, draft.value);
   }
+  if (activity.kind === "transform" && draft.kind === "transform") {
+    return matchesAnswer(activity.answer, draft.value);
+  }
   return false;
 }
 
@@ -122,6 +140,7 @@ export function spokenSentence(activity: Activity): string {
 export function answerText(activity: Activity): string {
   if (activity.kind === "type") return activity.answer[0];
   if (activity.kind === "dictation") return activity.answer[0];
+  if (activity.kind === "transform") return activity.answer[0];
   if (activity.kind === "speak") return activity.audio;
   if (activity.kind === "build" || activity.kind === "order") {
     return activity.answer.join(" ");
@@ -201,6 +220,16 @@ export function ActivityView({ activity, draft, locked, onDraft }: ViewProps) {
   if (activity.kind === "context" && draft.kind === "context") {
     return (
       <ContextView
+        activity={activity}
+        draft={draft}
+        locked={locked}
+        onDraft={onDraft}
+      />
+    );
+  }
+  if (activity.kind === "transform" && draft.kind === "transform") {
+    return (
+      <TransformView
         activity={activity}
         draft={draft}
         locked={locked}
@@ -569,6 +598,53 @@ function ContextView({
         spellCheck={false}
         placeholder="responda em inglês"
         className="mt-4 w-full rounded-xl border-2 border-line bg-surface px-4 py-3 font-mono text-[1.05rem] text-ink outline-none transition placeholder:text-muted/60 focus:border-ink disabled:opacity-70"
+      />
+    </div>
+  );
+}
+
+function TransformView({
+  activity,
+  draft,
+  locked,
+  onDraft,
+}: ViewProps & {
+  activity: TransformActivity;
+  draft: { kind: "transform"; value: string };
+}) {
+  const target = transformTargetLabel[activity.target];
+
+  return (
+    <div>
+      <p className="text-[1.15rem] font-medium leading-snug tracking-tight sm:text-[1.35rem]">
+        {activity.prompt}
+      </p>
+
+      <div className="mt-4 rounded-2xl rounded-tl-sm border-2 border-line bg-paper px-4 py-3">
+        <p className="font-mono text-[0.65rem] uppercase tracking-wider text-muted">
+          frase de partida
+        </p>
+        <p className="mt-1.5 font-display text-[1.1rem] font-medium leading-snug tracking-tight sm:text-[1.25rem]">
+          {activity.source}
+        </p>
+      </div>
+
+      <p className="mt-3 flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wider text-muted">
+        <span aria-hidden>→</span>
+        agora na forma {target}
+      </p>
+
+      <input
+        value={draft.value}
+        onChange={(event) =>
+          onDraft({ kind: "transform", value: event.target.value })
+        }
+        disabled={locked}
+        aria-label="sua frase transformada"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder={`escreva a frase na forma ${target}`}
+        className="mt-3 w-full rounded-xl border-2 border-line bg-surface px-4 py-3 font-mono text-[1.05rem] text-ink outline-none transition placeholder:text-muted/60 focus:border-ink disabled:opacity-70"
       />
     </div>
   );
