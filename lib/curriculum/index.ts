@@ -10,6 +10,7 @@ import { unit2 } from "./a1/unit-2";
 import { unit3 } from "./a1/unit-3";
 import { unit4 } from "./a1/unit-4";
 import { unit5 } from "./a1/unit-5";
+import { unit6 } from "./a1/unit-6";
 
 /**
  * O currículo tem quatro níveis. Por enquanto só o A1 está escrito;
@@ -40,7 +41,7 @@ export const levelOutlines: LevelOutline[] = [
   },
 ];
 
-export const publishedUnits: Unit[] = [unit1, unit2, unit3, unit4, unit5];
+export const publishedUnits: Unit[] = [unit1, unit2, unit3, unit4, unit5, unit6];
 
 function normalize(value: string) {
   return value.toLowerCase();

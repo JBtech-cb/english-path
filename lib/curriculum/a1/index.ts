@@ -4,18 +4,7 @@ import { unit2 } from "./unit-2";
 import { unit3 } from "./unit-3";
 import { unit4 } from "./unit-4";
 import { unit5 } from "./unit-5";
-
-const plannedUnits: UnitOutline[] = [
-  {
-    slug: "unidade-6",
-    number: 6,
-    title: "Past and plans",
-    goal:
-      "Contar o que aconteceu com was / were e o que vai acontecer com going to. Fecha o A1.",
-    lessons: 4,
-    available: false,
-  },
-];
+import { unit6 } from "./unit-6";
 
 function outline(unit: typeof unit1): UnitOutline {
   return {
@@ -39,6 +28,6 @@ export const a1Outline: LevelOutline = {
     outline(unit3),
     outline(unit4),
     outline(unit5),
-    ...plannedUnits,
+    outline(unit6),
   ],
 };
