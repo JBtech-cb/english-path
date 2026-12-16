@@ -52,8 +52,8 @@ export default async function LevelPage({ params }: Params) {
                 Este nível ainda não foi escrito.
               </h2>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
-                O A1 está em produção agora. As unidades deste nível entram
-                depois que o nível anterior fechar.
+                O A1 já está completo. As unidades deste nível entram na
+                sequência do plano, depois que o nível anterior fechar.
               </p>
               <Link
                 href="/curriculo/a1"
