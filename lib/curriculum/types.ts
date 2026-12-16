@@ -92,6 +92,20 @@ export type ContextActivity = ActivityBase & {
 };
 
 /**
+ * Jogo de transformação: a frase de partida muda de forma — afirmativa,
+ * negativa ou pergunta — e a pessoa escreve a frase transformada.
+ */
+export type TransformActivity = ActivityBase & {
+  kind: "transform";
+  /** A frase de partida, em inglês. */
+  source: string;
+  /** A forma que a frase transformada precisa ter. */
+  target: "affirmative" | "negative" | "question";
+  /** Formas aceitas: a comparação é a mesma de `type`. */
+  answer: string[];
+};
+
+/**
  * Falar a frase no microfone. O navegador transcreve o que ouviu, e a
  * comparação aceita uma parte das palavras — transcrição nunca é exata.
  */
@@ -110,7 +124,8 @@ export type Activity =
   | DictationActivity
   | SpeakActivity
   | OrderActivity
-  | ContextActivity;
+  | ContextActivity
+  | TransformActivity;
 
 export type VocabularyItem = {
   term: string;
