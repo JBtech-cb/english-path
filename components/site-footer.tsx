@@ -13,8 +13,14 @@ const footerLinks = [
 export function SiteFooter() {
   const pathname = usePathname();
 
-  // A lição ocupa a tela inteira: sem rodapé, sem rolagem.
-  if (/^\/curriculo\/[^/]+\/[^/]+\/[^/]+\/?$/.test(pathname)) return null;
+  // A lição, o cenário e o checkpoint ocupam a tela inteira: sem rodapé.
+  if (
+    /^\/(curriculo\/[^/]+\/[^/]+\/[^/]+|sobrevivencia\/[^/]+|checkpoint\/[^/]+)\/?$/.test(
+      pathname,
+    )
+  ) {
+    return null;
+  }
 
   return (
     <footer className="border-t border-line">

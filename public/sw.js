@@ -1,10 +1,18 @@
 /* Service worker do English Path: guarda a casca do app para abrir offline. */
-const VERSION = "ep-v1";
+const VERSION = "ep-v2";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 
 /* Páginas que abrem sem internet. As lições também são HTML estático. */
-const SHELL = ["/", "/trilha", "/revisao", "/progresso", "/manifest.webmanifest"];
+const SHELL = [
+  "/",
+  "/trilha",
+  "/revisao",
+  "/progresso",
+  "/sobrevivencia",
+  "/checkpoint",
+  "/manifest.webmanifest",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
