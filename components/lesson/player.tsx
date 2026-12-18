@@ -29,6 +29,8 @@ type LessonPlayerProps = {
   nextTitle?: string;
   /** Sessão de revisão: não fecha lição, e cada resposta reagenda o item. */
   reviewMode?: boolean;
+  /** Nome do modo na tela, quando não é lição nem checkpoint (ex.: cenário). */
+  modeLabel?: string;
   onGraded?: (activityId: string, correct: boolean) => void;
 };
 
@@ -44,6 +46,7 @@ export function LessonPlayer({
   nextHref,
   nextTitle,
   reviewMode = false,
+  modeLabel,
   onGraded,
 }: LessonPlayerProps) {
   const key = lessonKey(level, unitSlug, lesson.slug);
@@ -219,11 +222,12 @@ export function LessonPlayer({
           {screen === "intro" ? (
             <div>
               <p className="font-mono text-[0.7rem] uppercase tracking-wider text-muted">
-                {reviewMode
-                  ? "revisão espaçada"
-                  : lesson.kind === "checkpoint"
-                    ? "checkpoint"
-                    : `lição ${String(lesson.number).padStart(2, "0")}`}{" "}
+                {modeLabel ??
+                  (reviewMode
+                    ? "revisão espaçada"
+                    : lesson.kind === "checkpoint"
+                      ? "checkpoint"
+                      : `lição ${String(lesson.number).padStart(2, "0")}`)}{" "}
                 · {lesson.minutes} min
               </p>
 
@@ -304,11 +308,13 @@ export function LessonPlayer({
           {screen === "done" ? (
             <div>
               <p className="font-mono text-[0.7rem] uppercase tracking-wider text-muted">
-                {reviewMode
-                  ? "revisão concluída"
-                  : lesson.kind === "checkpoint"
-                    ? "checkpoint concluído"
-                    : "lição concluída"}
+                {modeLabel
+                  ? `${modeLabel} concluído`
+                  : reviewMode
+                    ? "revisão concluída"
+                    : lesson.kind === "checkpoint"
+                      ? "checkpoint concluído"
+                      : "lição concluída"}
               </p>
 
               <p className="mt-2 font-display text-5xl font-semibold tracking-tight">
