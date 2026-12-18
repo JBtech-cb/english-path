@@ -1,5 +1,6 @@
 import { publishedUnits } from "@/lib/curriculum";
 import type { Activity, Lesson, Unit } from "@/lib/curriculum/types";
+import { survivalScenarios } from "@/lib/survival";
 import {
   isoDay,
   loadProgress,
@@ -45,6 +46,29 @@ function resolve(key: string): Omit<ResolvedReview, "record"> | undefined {
   const lessonSlug = parts[parts.length - 2];
   const unitSlug = parts[parts.length - 3];
   const level = parts[0];
+
+  // Cenários de sobrevivência: sobrevivencia/cenarios/<cenário>/<atividade>.
+  if (level === "sobrevivencia" && unitSlug === "cenarios") {
+    const scenario = survivalScenarios.find((item) => item.slug === lessonSlug);
+    const activity = scenario?.activities.find((item) => item.id === activityId);
+    if (!scenario || !activity) return undefined;
+
+    return {
+      key,
+      unit: {
+        level: "A1",
+        slug: "cenarios",
+        number: 0,
+        title: "Sobrevivência",
+        description: "",
+        goal: "",
+        lessons: [],
+      },
+      lesson: scenario,
+      activity,
+      href: `/sobrevivencia/${scenario.slug}`,
+    };
+  }
 
   const unit = publishedUnits.find(
     (item) => item.level.toLowerCase() === level && item.slug === unitSlug,

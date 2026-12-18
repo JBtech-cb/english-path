@@ -1,0 +1,87 @@
+import { publishedUnits } from "@/lib/curriculum";
+import { lessonKey, type Progress } from "@/lib/progress";
+import { survivalScenarios } from "@/lib/survival";
+
+/** Chave do resultado do checkpoint adaptativo de uma unidade. */
+export const ADAPTIVE_PREFIX = "checkpoint/adaptativo/";
+
+/** Acerto mínimo no checkpoint adaptativo para o selo valer. */
+export const ADAPTIVE_PASS_RATIO = 0.7;
+
+export function adaptiveKey(unitSlug: string) {
+  return `${ADAPTIVE_PREFIX}${unitSlug}`;
+}
+
+/** Chave de um cenário de sobrevivência dentro do progresso. */
+export function survivalKey(scenarioSlug: string) {
+  return lessonKey("sobrevivencia", "cenarios", scenarioSlug);
+}
+
+export type Badge = {
+  id: string;
+  kind: "unit" | "survival";
+  /** O começo da frase, sempre igual: "Eu consigo…". */
+  label: string;
+  /** O que a pessoa consegue fazer, completando "Eu consigo…". */
+  text: string;
+  href: string;
+  /** Lições que desbloqueiam o selo quando todas estão fechadas. */
+  keys: string[];
+  /** Checkpoint adaptativo que também desbloqueia o selo, se aprovado. */
+  checkpointKey?: string;
+};
+
+const unitCanDo: Record<string, string> = {
+  "unidade-1": "me apresentar e dizer de onde eu sou.",
+  "unidade-2": "falar da minha rotina e do meu trabalho.",
+  "unidade-3": "descrever a minha casa e dizer onde estão as coisas.",
+  "unidade-4": "pedir comida e falar de quantidades.",
+  "unidade-5": "pedir informações e escolher como chegar a um lugar.",
+  "unidade-6": "contar o que aconteceu e o que eu vou fazer.",
+};
+
+export const badges: Badge[] = [
+  ...publishedUnits.map((unit) => ({
+    id: `a1/${unit.slug}`,
+    kind: "unit" as const,
+    label: "Eu consigo…",
+    text: unitCanDo[unit.slug] ?? unit.goal,
+    href: `/curriculo/${unit.level.toLowerCase()}/${unit.slug}`,
+    keys: unit.lessons.map((lesson) =>
+      lessonKey(unit.level, unit.slug, lesson.slug),
+    ),
+    checkpointKey: adaptiveKey(unit.slug),
+  })),
+  ...survivalScenarios.map((scenario) => ({
+    id: `sobrevivencia/${scenario.slug}`,
+    kind: "survival" as const,
+    label: "Eu consigo…",
+    text: scenario.canDo,
+    href: `/sobrevivencia/${scenario.slug}`,
+    keys: [survivalKey(scenario.slug)],
+  })),
+];
+
+export function adaptivePassed(progress: Progress, unitSlug: string) {
+  const record = progress.lessons[adaptiveKey(unitSlug)];
+  return Boolean(
+    record && record.total > 0 && record.best / record.total >= ADAPTIVE_PASS_RATIO,
+  );
+}
+
+export function badgeEarned(badge: Badge, progress: Progress) {
+  if (badge.keys.length > 0 && badge.keys.every((key) => progress.lessons[key])) {
+    return true;
+  }
+  if (badge.checkpointKey) {
+    const record = progress.lessons[badge.checkpointKey];
+    if (
+      record &&
+      record.total > 0 &&
+      record.best / record.total >= ADAPTIVE_PASS_RATIO
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
