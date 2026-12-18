@@ -32,6 +32,14 @@ Cada atividade de uma lição fechada entra na fila com um degrau de 1 a 5. O de
 
 A sessão de `/revisao` pega só o que venceu hoje, no máximo 10 itens, e não repete a mesma frase. A trilha mostra o aviso quando há fila, e cada resposta reagenda o próprio item na hora — fechar no meio não perde nada. Tudo fica no `localStorage` (`english-path:progress:v1`), junto com as lições e os dias estudados.
 
+## Cenários de sobrevivência, checkpoint adaptativo e selos
+
+Os **cenários de sobrevivência** (`/sobrevivencia`) são quatro situações reais do A1 — mercado, farmácia, banco e hotel —, cada uma com 12 atividades na ordem de uma conversa: ouvir quem atende, pedir, perguntar o preço, entender a resposta e fechar o diálogo. Eles usam o mesmo motor das lições, com progresso salvo no aparelho, e cada cenário desbloqueia um selo “eu consigo…”.
+
+O **checkpoint adaptativo** (`/checkpoint`) é um checkpoint por unidade que muda com as suas respostas. A base tem oito perguntas, duas de cada lição (incluindo o checkpoint da unidade). Cada erro mostra a explicação e coloca até dois reforços da mesma lição logo depois, de preferência do mesmo tipo de atividade; a sessão não passa de catorze itens. Acertar 70% ou mais das perguntas de base desbloqueia o selo da unidade — mesmo antes de fechar todas as lições. O resultado fica salvo em `checkpoint/adaptativo/<unidade>`.
+
+Os **selos “eu consigo…”** aparecem em `/progresso` e em `/checkpoint`: são seis das unidades do A1 e quatro dos cenários de sobrevivência. Cada um é uma frase que você consegue dizer numa situação real, como “Eu consigo pedir comida e falar de quantidades.”.
+
 ## Progresso, app instalável e publicação
 
 O progresso não sai do aparelho: lições fechadas, dias estudados, acertos de primeira e a fila da revisão ficam no `localStorage`, na chave `english-path:progress:v1`. A tela `/progresso` mostra sequência, lições concluídas, precisão e o que volta em cada um dos próximos dias.
@@ -78,7 +86,7 @@ Funcionalidades entregues até o dia 24:
 
 24 dias (4 semanas × 6, com um dia de descanso por semana). Cada dia entrega uma parte do motor e conteúdo novo, em commits próprios.
 
-Dias 1 a 6, o dia 8 e o dia 9 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, o progresso salvo no aparelho com app instalável e offline, a unidade 5 do A1 com diálogos interativos e a unidade 6 do A1, com o jogo de transformação. O A1 está completo: seis unidades, 24 lições.
+Dias 1 a 6 e os dias 8 a 10 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, o progresso salvo no aparelho com app instalável e offline, a unidade 5 do A1 com diálogos interativos, a unidade 6 do A1 com o jogo de transformação, os quatro cenários de sobrevivência e o checkpoint adaptativo com os selos “eu consigo…”. O A1 está completo: seis unidades, 24 lições.
 
 ### Semana 1 — o motor interativo
 

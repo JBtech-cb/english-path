@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Badges } from "@/components/progress/badges";
 import { ProgressDashboard, type StepMeta } from "@/components/progress/dashboard";
 import { trail, trailTotals } from "@/lib/path";
 
@@ -53,6 +54,12 @@ export default function ProgressPage() {
       </section>
 
       <section className="border-t border-line">
+        <div className="container-page py-14">
+          <Badges />
+        </div>
+      </section>
+
+      <section className="border-t border-line">
         <div className="container-page grid gap-10 py-14 lg:grid-cols-[20rem_1fr] lg:gap-16">
           <div>
             <p className="label">como o progresso conta</p>
@@ -74,6 +81,10 @@ export default function ProgressPage() {
               {
                 title: "Fila da revisão",
                 body: "As frases voltam no dia 1, 3, 7, 16 e 35. A tela mostra quantas vencem em cada um dos próximos dias.",
+              },
+              {
+                title: "Selos eu consigo…",
+                body: "Cada unidade e cada cenário de sobrevivência vale um selo. Ele abre quando as lições fecham ou quando você passa no checkpoint adaptativo da unidade.",
               },
             ].map((item, index) => (
               <li key={item.title} className="grid gap-2 py-6 sm:grid-cols-[3rem_1fr] sm:gap-6">
