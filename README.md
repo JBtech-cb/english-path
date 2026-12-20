@@ -38,7 +38,19 @@ Os **cenários de sobrevivência** (`/sobrevivencia`) são quatro situações re
 
 O **checkpoint adaptativo** (`/checkpoint`) é um checkpoint por unidade que muda com as suas respostas. A base tem oito perguntas, duas de cada lição (incluindo o checkpoint da unidade). Cada erro mostra a explicação e coloca até dois reforços da mesma lição logo depois, de preferência do mesmo tipo de atividade; a sessão não passa de catorze itens. Acertar 70% ou mais das perguntas de base desbloqueia o selo da unidade — mesmo antes de fechar todas as lições. O resultado fica salvo em `checkpoint/adaptativo/<unidade>`.
 
-Os **selos “eu consigo…”** aparecem em `/progresso` e em `/checkpoint`: são seis das unidades do A1 e quatro dos cenários de sobrevivência. Cada um é uma frase que você consegue dizer numa situação real, como “Eu consigo pedir comida e falar de quantidades.”.
+Os **selos “eu consigo…”** aparecem em `/progresso` e em `/checkpoint`: são seis das unidades do A1, quatro dos cenários de sobrevivência e três das missões de trabalho. Cada um é uma frase que você consegue dizer numa situação real, como “Eu consigo pedir comida e falar de quantidades.”.
+
+## Trabalho: se apresentar, conversa curta e e-mail curto
+
+O **Trabalho 1** (`/trabalho`) tem três missões com o mesmo motor das lições e uma **escrita guiada** no fim:
+
+- **Let me introduce myself** (`apresentar`): nome, cargo, empresa, o que você faz, experiência e contato.
+- **Small talk that works** (`small-talk`): abrir com How's it going?, perguntar do fim de semana, reagir e encerrar.
+- **A short email that gets an answer** (`email`): assunto, saudação, motivo, pedido com prazo e fechamento.
+
+Cada missão tem 12 atividades (`trabalho/trabalho/<missão>`) que entram na revisão espaçada como qualquer lição. Depois da última atividade, a pessoa cai na **escrita guiada** — também aberta direto em `/trabalho/<missão>/escrita`.
+
+Na escrita, o texto é livre: não há resposta única. O **banco de frases** é separado por etapa (abrir, pedir, reagir, fechar); tocar em “usar” insere a frase no cursor do texto (ou no fim, em uma nova linha), e cada frase tem áudio. O **checklist** é conferido no próprio texto enquanto a pessoa escreve: cada item tem expressões que o app procura (`I'm writing to`, `Could you`, `by Friday`, `Best regards`…), marca o que já entrou e mostra uma dica do que ainda falta. Com o mínimo de palavras, “Conferir escrita” guarda o texto e o resultado em `writings` (`trabalho/trabalho/<missão>/escrita`) e mostra um exemplo parecido para comparar. Dá para editar e conferir de novo; o rascunho fica salvo enquanto se escreve. Atividades feitas e escrita conferida desbloqueiam o selo “Eu consigo…” da missão.
 
 ## Progresso, app instalável e publicação
 
@@ -46,7 +58,7 @@ O progresso não sai do aparelho: lições fechadas, dias estudados, acertos de 
 
 - **Cópia de segurança:** “Baixar cópia” gera um JSON com tudo. “Restaurar cópia” junta o arquivo com o que já existe — não apaga nada, só mantém o melhor de cada lição.
 - **Instalar no celular:** o `manifest.webmanifest` e os ícones em `public/icons` deixam o app abrir em tela cheia. No Android, o botão “Instalar no aparelho” aparece quando o navegador libera; no iPhone, use Compartilhar → Adicionar à Tela de Início.
-- **Offline:** o service worker (`public/sw.js`) guarda a casca do app — home, trilha, revisão e progresso — e os arquivos estáticos. Depois da primeira visita, as telas abrem sem internet.
+- **Offline:** o service worker (`public/sw.js`) guarda a casca do app — home, trilha, revisão, sobrevivência, trabalho, checkpoint e progresso — e os arquivos estáticos. Depois da primeira visita, as telas abrem sem internet.
 - **Publicação:** o site é um app Next.js comum. Na Vercel, importe o repositório, mantenha o preset “Next.js” e publique; não há variável de ambiente para configurar.
 
 ## Como é uma sessão
@@ -77,7 +89,7 @@ Funcionalidades entregues até o dia 24:
 2. Áudio e fala (ditado, escuta de diálogo, microfone)
 3. Revisão espaçada com fila diária e retorno dos erros
 4. Progresso salvo: streak, XP, meta diária, selos "eu consigo…"
-5. Cenários de sobrevivência e de trabalho em diálogo interativo
+5. Cenários de sobrevivência e missões de trabalho com escrita guiada
 6. Checkpoints e teste de nível adaptativo
 7. PWA instalável e offline no celular
 8. Site publicado, com link público
@@ -86,7 +98,7 @@ Funcionalidades entregues até o dia 24:
 
 24 dias (4 semanas × 6, com um dia de descanso por semana). Cada dia entrega uma parte do motor e conteúdo novo, em commits próprios.
 
-Dias 1 a 6 e os dias 8 a 10 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, o progresso salvo no aparelho com app instalável e offline, a unidade 5 do A1 com diálogos interativos, a unidade 6 do A1 com o jogo de transformação, os quatro cenários de sobrevivência e o checkpoint adaptativo com os selos “eu consigo…”. O A1 está completo: seis unidades, 24 lições.
+Dias 1 a 6 e os dias 8 a 11 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, o progresso salvo no aparelho com app instalável e offline, a unidade 5 do A1 com diálogos interativos, a unidade 6 do A1 com o jogo de transformação, os quatro cenários de sobrevivência, o checkpoint adaptativo com os selos “eu consigo…” e o Trabalho 1, com três missões e escrita guiada por checklist e banco de frases. O A1 está completo: seis unidades, 24 lições.
 
 ### Semana 1 — o motor interativo
 
