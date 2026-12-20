@@ -66,8 +66,8 @@ export function Badges({ compact = false }: { compact?: boolean }) {
         {!compact ? (
           <p className="max-w-sm text-sm leading-relaxed text-muted">
             Cada selo é uma frase que você consegue dizer numa situação real.
-            Ele abre quando a unidade fecha ou quando você passa no checkpoint
-            adaptativo dela.
+            Ele abre quando a unidade fecha, quando você passa no checkpoint
+            adaptativo dela ou quando você termina uma missão de trabalho.
           </p>
         ) : null}
       </div>
@@ -118,10 +118,14 @@ export function Badges({ compact = false }: { compact?: boolean }) {
                   {isEarned
                     ? badge.kind === "unit"
                       ? "unidade A1"
-                      : "sobrevivência"
+                      : badge.kind === "survival"
+                        ? "sobrevivência"
+                        : "trabalho"
                     : badge.kind === "unit"
                       ? "feche a unidade ou passe no checkpoint"
-                      : "faça o cenário"}
+                      : badge.kind === "survival"
+                        ? "faça o cenário"
+                        : "faça as atividades e a escrita"}
                 </span>
                 <Link
                   href={badge.href}

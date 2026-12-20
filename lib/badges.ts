@@ -1,6 +1,7 @@
 import { publishedUnits } from "@/lib/curriculum";
 import { lessonKey, type Progress } from "@/lib/progress";
 import { survivalScenarios } from "@/lib/survival";
+import { workKey, workMissions, workWritingKey } from "@/lib/work";
 
 /** Chave do resultado do checkpoint adaptativo de uma unidade. */
 export const ADAPTIVE_PREFIX = "checkpoint/adaptativo/";
@@ -19,7 +20,7 @@ export function survivalKey(scenarioSlug: string) {
 
 export type Badge = {
   id: string;
-  kind: "unit" | "survival";
+  kind: "unit" | "survival" | "work";
   /** O começo da frase, sempre igual: "Eu consigo…". */
   label: string;
   /** O que a pessoa consegue fazer, completando "Eu consigo…". */
@@ -59,6 +60,14 @@ export const badges: Badge[] = [
     text: scenario.canDo,
     href: `/sobrevivencia/${scenario.slug}`,
     keys: [survivalKey(scenario.slug)],
+  })),
+  ...workMissions.map((mission) => ({
+    id: `trabalho/${mission.slug}`,
+    kind: "work" as const,
+    label: "Eu consigo…",
+    text: mission.canDo,
+    href: `/trabalho/${mission.slug}`,
+    keys: [workKey(mission.slug), workWritingKey(mission.slug)],
   })),
 ];
 

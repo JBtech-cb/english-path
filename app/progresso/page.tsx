@@ -84,7 +84,7 @@ export default function ProgressPage() {
               },
               {
                 title: "Selos eu consigo…",
-                body: "Cada unidade e cada cenário de sobrevivência vale um selo. Ele abre quando as lições fecham ou quando você passa no checkpoint adaptativo da unidade.",
+                body: "Cada unidade, cada cenário de sobrevivência e cada missão de trabalho vale um selo. Ele abre quando as lições fecham, quando você passa no checkpoint adaptativo ou quando você termina as atividades e a escrita da missão.",
               },
             ].map((item, index) => (
               <li key={item.title} className="grid gap-2 py-6 sm:grid-cols-[3rem_1fr] sm:gap-6">

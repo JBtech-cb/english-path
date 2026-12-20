@@ -1,6 +1,7 @@
 import { publishedUnits } from "@/lib/curriculum";
 import type { Activity, Lesson, Unit } from "@/lib/curriculum/types";
 import { survivalScenarios } from "@/lib/survival";
+import { workMissions } from "@/lib/work";
 import {
   isoDay,
   loadProgress,
@@ -67,6 +68,29 @@ function resolve(key: string): Omit<ResolvedReview, "record"> | undefined {
       lesson: scenario,
       activity,
       href: `/sobrevivencia/${scenario.slug}`,
+    };
+  }
+
+  // Trabalho: trabalho/trabalho/<missão>/<atividade>.
+  if (level === "trabalho" && unitSlug === "trabalho") {
+    const mission = workMissions.find((item) => item.slug === lessonSlug);
+    const activity = mission?.activities.find((item) => item.id === activityId);
+    if (!mission || !activity) return undefined;
+
+    return {
+      key,
+      unit: {
+        level: "A1",
+        slug: "trabalho",
+        number: 0,
+        title: "Trabalho",
+        description: "",
+        goal: "",
+        lessons: [],
+      },
+      lesson: mission,
+      activity,
+      href: `/trabalho/${mission.slug}`,
     };
   }
 
