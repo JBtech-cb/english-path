@@ -18,6 +18,8 @@ import {
 import { SpeakButton } from "./speak-button";
 import { LessonNotebook, LessonWords } from "./notebook";
 import { PronunciationCoach } from "./pronunciation";
+import { WritingStudio } from "@/components/work/writing-studio";
+import type { WritingTask } from "@/lib/writing";
 
 type LessonPlayerProps = {
   lesson: Lesson;
@@ -31,10 +33,17 @@ type LessonPlayerProps = {
   reviewMode?: boolean;
   /** Nome do modo na tela, quando não é lição nem checkpoint (ex.: cenário). */
   modeLabel?: string;
+  /** Texto do selo no fim, quando “concluído” não combina (ex.: missão concluída). */
+  doneLabel?: string;
+  /** Escrita guiada no fim da missão de trabalho. */
+  writing?: WritingTask;
+  writingKey?: string;
+  /** Rótulo do botão de voltar quando não há próxima lição. */
+  backLabel?: string;
   onGraded?: (activityId: string, correct: boolean) => void;
 };
 
-type Screen = "intro" | "practice" | "done";
+type Screen = "intro" | "practice" | "write" | "done";
 type Result = { correct: boolean } | null;
 
 export function LessonPlayer({
@@ -47,6 +56,10 @@ export function LessonPlayer({
   nextTitle,
   reviewMode = false,
   modeLabel,
+  doneLabel,
+  writing,
+  writingKey,
+  backLabel,
   onGraded,
 }: LessonPlayerProps) {
   const key = lessonKey(level, unitSlug, lesson.slug);
@@ -62,6 +75,10 @@ export function LessonPlayer({
   const [firstPass, setFirstPass] = useState<Record<string, boolean>>({});
   const [mistakes, setMistakes] = useState<string[]>([]);
   const [sheet, setSheet] = useState<null | "error" | "notebook">(null);
+  const [writingResult, setWritingResult] = useState<{
+    met: number;
+    total: number;
+  } | null>(null);
 
   const activity = lesson.activities[cursor];
   const score = Object.values(firstPass).filter(Boolean).length;
@@ -69,6 +86,7 @@ export function LessonPlayer({
 
   function start() {
     setScreen("practice");
+    setWritingResult(null);
     setCursor(0);
     setDraft(emptyDraft(lesson.activities[0]));
     setResult(null);
@@ -103,6 +121,11 @@ export function LessonPlayer({
       setDraft(emptyDraft(lesson.activities[next]));
       setResult(null);
       setAttempt((value) => value + 1);
+      return;
+    }
+
+    if (writing && writingKey) {
+      setScreen("write");
       return;
     }
 
@@ -149,6 +172,9 @@ export function LessonPlayer({
         return;
       }
 
+      // A escrita tem os próprios botões e atalhos.
+      if (screen === "write") return;
+
       event.preventDefault();
 
       if (sheet) {
@@ -175,6 +201,21 @@ export function LessonPlayer({
   const missed = lesson.activities.filter((item) =>
     mistakes.includes(item.id),
   );
+
+  if (screen === "write" && writing && writingKey) {
+    return (
+      <WritingStudio
+        task={writing}
+        storageKey={writingKey}
+        exitHref={unitHref}
+        modeLabel={modeLabel}
+        onFinish={(summary) => {
+          setWritingResult(summary);
+          setScreen("done");
+        }}
+      />
+    );
+  }
 
   return (
     <div className="relative flex h-full flex-col bg-paper">
@@ -258,6 +299,22 @@ export function LessonPlayer({
                 ))}
               </div>
 
+              {writing ? (
+                <div className="mt-6 rounded-2xl border-2 border-line bg-surface p-5">
+                  <p className="font-mono text-[0.65rem] uppercase tracking-wider text-muted">
+                    no fim, escrita guiada
+                  </p>
+                  <p className="mt-1.5 text-[0.95rem] font-medium leading-snug">
+                    {writing.title}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    Você escreve um texto curto com banco de frases e um
+                    checklist que o app confere no seu texto — sem resposta
+                    única.
+                  </p>
+                </div>
+              ) : null}
+
               <p className="mt-6 text-sm leading-relaxed text-muted">
                 São {total} atividades curtas. Se errar, aparece a explicação do
                 erro e você escolhe entre tentar de novo ou reler a explicação
@@ -308,13 +365,14 @@ export function LessonPlayer({
           {screen === "done" ? (
             <div>
               <p className="font-mono text-[0.7rem] uppercase tracking-wider text-muted">
-                {modeLabel
-                  ? `${modeLabel} concluído`
-                  : reviewMode
-                    ? "revisão concluída"
-                    : lesson.kind === "checkpoint"
-                      ? "checkpoint concluído"
-                      : "lição concluída"}
+                {doneLabel ??
+                  (modeLabel
+                    ? `${modeLabel} concluído`
+                    : reviewMode
+                      ? "revisão concluída"
+                      : lesson.kind === "checkpoint"
+                        ? "checkpoint concluído"
+                        : "lição concluída")}
               </p>
 
               <p className="mt-2 font-display text-5xl font-semibold tracking-tight">
@@ -348,6 +406,19 @@ export function LessonPlayer({
                       </li>
                     ))}
                   </ul>
+                </div>
+              ) : null}
+
+              {writing && writingResult ? (
+                <div className="mt-6 rounded-2xl border-2 border-leaf bg-leaf-soft p-5">
+                  <p className="font-mono text-[0.65rem] uppercase tracking-wider text-leaf-dark">
+                    escrita guiada
+                  </p>
+                  <p className="mt-1 text-[0.95rem] font-medium leading-relaxed text-ink">
+                    {writingResult.met} de {writingResult.total} itens do
+                    checklist no seu texto. A escrita ficou salva neste
+                    aparelho.
+                  </p>
                 </div>
               ) : null}
 
@@ -412,7 +483,11 @@ export function LessonPlayer({
                     onClick={advance}
                     className="btn-solid w-full sm:w-auto"
                   >
-                    {cursor + 1 < total ? "Continuar" : "Ver o resultado"}
+                    {cursor + 1 < total
+                      ? "Continuar"
+                      : writing
+                        ? "Ir para a escrita"
+                        : "Ver o resultado"}
                   </button>
                 </div>
               ) : (
@@ -481,7 +556,7 @@ export function LessonPlayer({
                 </Link>
               ) : (
                 <Link href={unitHref} className="btn-solid sm:flex-1">
-                  Voltar para a unidade
+                  {backLabel ?? "Voltar para a unidade"}
                 </Link>
               )}
 
