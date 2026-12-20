@@ -1,3 +1,5 @@
+import type { WritingRecord } from "@/lib/writing";
+
 export type LessonRecord = {
   /** Melhor número de acertos de primeira. */
   best: number;
@@ -23,6 +25,8 @@ export type Progress = {
   days: string[];
   /** Fila da revisão espaçada: chave da atividade → quando ela volta. */
   reviews: Record<string, ReviewRecord>;
+  /** Escritas guiadas conferidas: chave da missão → texto e checklist. */
+  writings?: Record<string, WritingRecord>;
 };
 
 export const PROGRESS_STORAGE_KEY = "english-path:progress:v1";
@@ -30,7 +34,7 @@ export const PROGRESS_STORAGE_KEY = "english-path:progress:v1";
 const STORAGE_KEY = PROGRESS_STORAGE_KEY;
 
 function emptyProgress(): Progress {
-  return { version: 1, lessons: {}, days: [], reviews: {} };
+  return { version: 1, lessons: {}, days: [], reviews: {}, writings: {} };
 }
 
 export function lessonKey(level: string, unitSlug: string, lessonSlug: string) {
@@ -52,6 +56,7 @@ export function loadProgress(): Progress {
       lessons: parsed.lessons ?? {},
       days: Array.isArray(parsed.days) ? parsed.days : [],
       reviews: parsed.reviews ?? {},
+      writings: parsed.writings ?? {},
     };
   } catch {
     return emptyProgress();
@@ -69,6 +74,7 @@ export function parseProgress(raw: string): Progress | null {
       lessons: parsed.lessons ?? {},
       days: Array.isArray(parsed.days) ? parsed.days.filter((day) => typeof day === "string") : [],
       reviews: parsed.reviews ?? {},
+      writings: parsed.writings ?? {},
     };
   } catch {
     return null;
@@ -107,11 +113,24 @@ export function mergeProgress(base: Progress, incoming: Progress): Progress {
     };
   }
 
+  const writings: Record<string, WritingRecord> = { ...(base.writings ?? {}) };
+  for (const [key, record] of Object.entries(incoming.writings ?? {})) {
+    const previous = writings[key];
+    if (
+      !previous ||
+      record.met.length > previous.met.length ||
+      (record.met.length === previous.met.length && record.doneAt > previous.doneAt)
+    ) {
+      writings[key] = record;
+    }
+  }
+
   return {
     version: 1,
     lessons,
     days: Array.from(new Set([...base.days, ...incoming.days])).sort(),
     reviews,
+    writings,
   };
 }
 
@@ -175,6 +194,31 @@ export function recordLesson(key: string, best: number, total: number) {
 
   markDay(progress);
 
+  saveProgress(progress);
+}
+
+/**
+ * Salva a escrita conferida: guarda o texto e a nota do checklist como lição
+ * fechada, para o selo da missão valer.
+ */
+export function recordWriting(
+  key: string,
+  text: string,
+  met: string[],
+  total: number,
+) {
+  const progress = loadProgress();
+  const previous = progress.lessons[key];
+  const now = Date.now();
+
+  progress.writings = { ...(progress.writings ?? {}), [key]: { text, met, total, doneAt: now } };
+  progress.lessons[key] = {
+    best: Math.max(met.length, previous?.best ?? 0),
+    total,
+    doneAt: now,
+  };
+
+  markDay(progress);
   saveProgress(progress);
 }
 
