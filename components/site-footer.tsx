@@ -13,9 +13,10 @@ const footerLinks = [
 export function SiteFooter() {
   const pathname = usePathname();
 
-  // A lição, o cenário e o checkpoint ocupam a tela inteira: sem rodapé.
+  // A lição, o cenário, o checkpoint e a missão de trabalho (com a escrita)
+  // ocupam a tela inteira: sem rodapé.
   if (
-    /^\/(curriculo\/[^/]+\/[^/]+\/[^/]+|sobrevivencia\/[^/]+|checkpoint\/[^/]+)\/?$/.test(
+    /^\/(curriculo\/[^/]+\/[^/]+\/[^/]+|sobrevivencia\/[^/]+|checkpoint\/[^/]+|trabalho\/[^/]+(?:\/escrita)?)\/?$/.test(
       pathname,
     )
   ) {

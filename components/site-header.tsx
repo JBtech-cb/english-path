@@ -14,7 +14,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Principal">
           {navLinks.map((link) => (
             <Link
               key={link.href}

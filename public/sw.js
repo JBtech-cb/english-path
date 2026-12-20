@@ -1,5 +1,5 @@
 /* Service worker do English Path: guarda a casca do app para abrir offline. */
-const VERSION = "ep-v2";
+const VERSION = "ep-v3";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 
@@ -10,6 +10,7 @@ const SHELL = [
   "/revisao",
   "/progresso",
   "/sobrevivencia",
+  "/trabalho",
   "/checkpoint",
   "/manifest.webmanifest",
 ];
