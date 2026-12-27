@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { missao: slug } = await params;
   const mission = getWorkMission(slug);
 
-  if (!mission) return {};
+  if (!mission || !mission.writing) return {};
 
   return {
     title: `Escrita · ${mission.title} · Trabalho`,
@@ -21,14 +21,15 @@ export default async function WorkWritingPage({ params }: Params) {
   const { missao: slug } = await params;
   const mission = getWorkMission(slug);
 
-  if (!mission) notFound();
+  if (!mission || !mission.writing) notFound();
 
+  const writing = mission.writing;
   const { next } = workNeighbours(mission);
 
   return (
     <div className="h-[calc(100dvh-4rem)] overflow-hidden">
       <WritingStudio
-        task={mission.writing}
+        task={writing}
         storageKey={workWritingKey(mission.slug)}
         exitHref="/trabalho"
         modeLabel="missão de trabalho"

@@ -6,19 +6,27 @@ import { workMissions, workTotals } from "@/lib/work";
 export const metadata: Metadata = {
   title: "Trabalho em inglês",
   description:
-    "Três missões de trabalho: se apresentar, manter uma conversa curta e escrever um e-mail curto — com escrita guiada por checklist e banco de frases.",
+    "Cinco missões de trabalho: se apresentar, conversa curta, e-mail curto, daily stand-up e reunião — com escrita guiada, áudios de reunião e prática de fala no microfone.",
 };
 
 const missions: WorkMissionMeta[] = workMissions.map((mission) => ({
   slug: mission.slug,
   number: mission.number,
+  part: mission.part ?? 1,
   title: mission.title,
   subtitle: mission.subtitle,
   minutes: mission.minutes,
   activities: mission.activities.length,
   place: mission.place,
   canDo: mission.canDo,
-  checklist: mission.writing.checklist.length,
+  hasWriting: Boolean(mission.writing),
+  checklist: mission.writing?.checklist.length ?? 0,
+  meetingAudio: mission.activities.filter(
+    (activity) => activity.kind === "meeting",
+  ).length,
+  speaking: mission.activities.filter(
+    (activity) => activity.kind === "speak",
+  ).length,
 }));
 
 export default function WorkPage() {
@@ -34,20 +42,21 @@ export default function WorkPage() {
             <span className="text-ink">trabalho</span>
           </nav>
 
-          <p className="label mt-8">trabalho 1 · três missões</p>
+          <p className="label mt-8">trabalho 1 e 2 · cinco missões</p>
           <h1 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-[1.02] tracking-tighter sm:text-5xl">
-            Se apresentar, conversar e escrever como no trabalho real.
+            Do primeiro oi ao stand-up: inglês de trabalho de verdade.
           </h1>
           <p className="mt-5 max-w-2xl text-[1rem] leading-relaxed text-muted">
-            Três situações que aparecem em qualquer escritório: dizer quem você
-            é, puxar uma conversa curta na copa e pedir algo por e-mail sem
-            parecer grosso. Cada missão tem atividades curtas e termina com uma
-            escrita guiada — checklist e banco de frases na mesma tela.
+            Duas partes, cinco situações que aparecem em qualquer escritório. No
+            Trabalho 1 você se apresenta, puxa uma conversa curta na copa e pede
+            algo por e-mail. No Trabalho 2 você entra no daily stand-up e
+            participa de uma reunião: escuta trechos de reunião de verdade,
+            responde o que ouviu e treina as suas falas no microfone.
           </p>
           <p className="mt-4 font-mono text-[0.7rem] text-muted">
             {workTotals.missions} missões · {workTotals.activities} atividades ·{" "}
-            {workTotals.checklist} itens de checklist nas escritas · cada missão
-            desbloqueia um selo “eu consigo…”
+            {workTotals.meetingAudio} áudios de reunião · {workTotals.speaking}{" "}
+            falas no microfone · cada missão desbloqueia um selo “eu consigo…”
           </p>
 
           <div className="mt-9">
@@ -61,27 +70,31 @@ export default function WorkPage() {
           <div>
             <p className="label">como a missão funciona</p>
             <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.05] tracking-tighter sm:text-4xl">
-              Prática curta, escrita de verdade.
+              Prática curta, do escritório à reunião.
             </h2>
           </div>
 
           <ol className="rows border-b border-line">
             {[
               {
-                title: "Doze atividades, do jeito que você já conhece",
-                body: "Escolher, montar, completar, ouvir, falar, transformar e ordenar o diálogo. O que você errar volta na revisão espaçada como qualquer outra lição.",
+                title: "Doze atividades em cada missão",
+                body: "Escolher, montar, completar, ouvir, falar, transformar, ordenar e responder perguntas sobre um trecho de reunião. O que você errar volta na revisão espaçada como qualquer outra lição.",
               },
               {
-                title: "Escrita com checklist que se marca sozinho",
-                body: "Na apresentação, na conversa e no e-mail, o app procura no seu texto o que cada item pede: nome, cargo, pedido, prazo, despedida. O checklist mostra o que já entrou e dá uma dica do que ainda falta, sem exigir uma resposta única.",
+                title: "Áudios de reunião com várias pessoas",
+                body: "No Trabalho 2, cada atividade de escuta toca um trecho de reunião fala por fala, com um tom de voz diferente para cada pessoa. Dá para ouvir quantas vezes precisar e ver o que foi dito depois de responder — ou antes, se o seu navegador não falar em voz alta.",
               },
               {
-                title: "Banco de frases que entra no texto",
-                body: "As frases ficam separadas por etapa (abrir, pedir, reagir, encerrar). Toque em “usar” e a frase entra no lugar do cursor — troque os “…” pelos seus dados. Dá para ouvir cada frase antes.",
+                title: "Fala no microfone, com a frase inteira",
+                body: "As atividades de fala pedem a frase no microfone e marcam palavra por palavra o que o navegador entendeu. Se o navegador não transcreve, aparece um campo para digitar o que você falou. No fim da missão, o treino de pronúncia volta às frases principais.",
               },
               {
-                title: "Texto e resultado salvos no aparelho",
-                body: "O rascunho é salvo enquanto você escreve. Ao conferir, o texto e o checklist ficam guardados: dá para editar, conferir de novo e ver um exemplo parecido. Atividades feitas e escrita conferida desbloqueiam o selo da missão.",
+                title: "Escrita guiada nas missões de texto",
+                body: "No Trabalho 1, a apresentação, a conversa e o e-mail terminam com escrita guiada: banco de frases, checklist que o app confere no seu texto e um exemplo para comparar. As missões de escuta e fala não pedem escrita — o foco é ouvir e falar.",
+              },
+              {
+                title: "Progresso e selos no mesmo lugar",
+                body: "Atividades feitas, texto conferido e falas salvas entram no progresso do aparelho. Cada missão tem o seu selo “eu consigo…”, e as atividades aparecem na fila da revisão espaçada.",
               },
             ].map((item, index) => (
               <li
