@@ -117,6 +117,29 @@ export type SpeakActivity = ActivityBase & {
   minMatch?: number;
 };
 
+/** Uma fala de um trecho de reunião: quem fala e o que diz. */
+export type MeetingLine = {
+  speaker: string;
+  text: string;
+};
+
+/**
+ * Escutar um trecho de reunião com várias falas e responder uma pergunta
+ * sobre o que foi dito. O áudio toca uma fala depois da outra.
+ */
+export type MeetingActivity = ActivityBase & {
+  kind: "meeting";
+  /** Título curto do áudio: “Daily stand-up”, “Planejamento”, “Reunião com o cliente”. */
+  title: string;
+  /** As falas, na ordem em que tocam. */
+  lines: MeetingLine[];
+  /** A pergunta sobre o que foi dito, em português. */
+  question: string;
+  options: string[];
+  /** Índice da alternativa certa. */
+  answer: number;
+};
+
 export type Activity =
   | ChoiceActivity
   | BuildActivity
@@ -125,7 +148,8 @@ export type Activity =
   | SpeakActivity
   | OrderActivity
   | ContextActivity
-  | TransformActivity;
+  | TransformActivity
+  | MeetingActivity;
 
 export type VocabularyItem = {
   term: string;

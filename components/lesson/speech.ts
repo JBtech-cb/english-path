@@ -49,6 +49,9 @@ export function canSpeak() {
 
 let cachedVoice: SpeechSynthesisVoice | null = null;
 
+/** Muda a cada reprodução nova: uma fala de diálogo antiga perde a vez. */
+let playToken = 0;
+
 /**
  * No Chrome as vozes só aparecem depois da primeira leitura (ou quando o
  * sistema avisa). Aqui pedimos a lista cedo e de novo quando ela chega.
@@ -79,6 +82,7 @@ function englishVoice() {
 }
 
 export function stopSpeaking() {
+  playToken += 1;
   if (canListen()) window.speechSynthesis.cancel();
 }
 
@@ -89,7 +93,7 @@ export function speak(
 ) {
   if (!canListen() || !text.trim()) return false;
 
-  window.speechSynthesis.cancel();
+  stopSpeaking();
 
   const utterance = new SpeechSynthesisUtterance(text);
   const voice = englishVoice();
@@ -105,6 +109,73 @@ export function speak(
   if (window.speechSynthesis.paused) window.speechSynthesis.resume();
 
   return true;
+}
+
+export type DialogueTurn = {
+  speaker?: string;
+  text: string;
+};
+
+export type DialogueHandlers = {
+  /** Qual fala está tocando agora (índice em `turns`). */
+  onTurn?: (index: number) => void;
+  onEnd?: () => void;
+};
+
+/**
+ * Toca um diálogo inteiro, uma fala depois da outra. Cada pessoa recebe um
+ * tom de voz um pouco diferente (pitch alternado) para o ouvinte saber quem
+ * está falando. Devolve a função que para, ou null quando o navegador não fala.
+ */
+export function speakDialogue(
+  turns: DialogueTurn[],
+  handlers: DialogueHandlers = {},
+) {
+  if (!canListen() || turns.length === 0) return null;
+
+  stopSpeaking();
+  const token = playToken;
+  let index = 0;
+
+  function next() {
+    if (token !== playToken) return;
+
+    if (index >= turns.length) {
+      handlers.onEnd?.();
+      return;
+    }
+
+    const current = index;
+    handlers.onTurn?.(current);
+
+    const utterance = new SpeechSynthesisUtterance(turns[current].text);
+    const voice = englishVoice();
+    if (voice) utterance.voice = voice;
+    utterance.lang = voice?.lang ?? "en-US";
+    utterance.rate = 0.82;
+    // Duas vozes alternadas: uma pessoa um pouco mais grave, outra mais aguda.
+    utterance.pitch = current % 2 === 0 ? 0.92 : 1.08;
+
+    utterance.onend = () => {
+      if (token !== playToken) return;
+      index += 1;
+      window.setTimeout(next, 280);
+    };
+    utterance.onerror = () => {
+      if (token !== playToken) return;
+      index += 1;
+      window.setTimeout(next, 100);
+    };
+
+    window.speechSynthesis.speak(utterance);
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+  }
+
+  next();
+
+  return () => {
+    if (token === playToken) stopSpeaking();
+  };
 }
 
 export type ListenProblem = {
