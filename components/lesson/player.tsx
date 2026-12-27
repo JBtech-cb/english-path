@@ -337,7 +337,8 @@ export function LessonPlayer({
                     {activityKindLabel[activity.kind]}
                   </p>
                   {activity.kind !== "dictation" &&
-                  activity.kind !== "speak" ? (
+                  activity.kind !== "speak" &&
+                  activity.kind !== "meeting" ? (
                     <SpeakButton
                       text={spokenSentence(activity)}
                       label="ouvir a frase em inglês"
