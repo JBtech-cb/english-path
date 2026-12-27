@@ -30,6 +30,8 @@ export type Badge = {
   keys: string[];
   /** Checkpoint adaptativo que também desbloqueia o selo, se aprovado. */
   checkpointKey?: string;
+  /** Como desbloquear, quando o selo tem uma regra própria. */
+  hint?: string;
 };
 
 const unitCanDo: Record<string, string> = {
@@ -67,7 +69,12 @@ export const badges: Badge[] = [
     label: "Eu consigo…",
     text: mission.canDo,
     href: `/trabalho/${mission.slug}`,
-    keys: [workKey(mission.slug), workWritingKey(mission.slug)],
+    keys: mission.writing
+      ? [workKey(mission.slug), workWritingKey(mission.slug)]
+      : [workKey(mission.slug)],
+    hint: mission.writing
+      ? "faça as atividades e a escrita"
+      : "faça as atividades e a prática no microfone",
   })),
 ];
 

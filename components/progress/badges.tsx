@@ -125,7 +125,7 @@ export function Badges({ compact = false }: { compact?: boolean }) {
                       ? "feche a unidade ou passe no checkpoint"
                       : badge.kind === "survival"
                         ? "faça o cenário"
-                        : "faça as atividades e a escrita"}
+                        : (badge.hint ?? "faça as atividades e a prática")}
                 </span>
                 <Link
                   href={badge.href}
