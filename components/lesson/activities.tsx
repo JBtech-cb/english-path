@@ -17,6 +17,7 @@ import {
   normalizeAnswer,
   speechMatch,
 } from "@/lib/lesson-check";
+import { MeetingView } from "./meeting";
 import { SpeakPractice } from "./pronunciation";
 import { SpeakButton } from "./speak-button";
 
@@ -29,6 +30,7 @@ export const activityKindLabel: Record<Activity["kind"], string> = {
   order: "ordene a conversa",
   context: "responda em contexto",
   transform: "transforme a frase",
+  meeting: "ouça a reunião e responda",
 };
 
 export const transformTargetLabel: Record<
@@ -48,7 +50,8 @@ export type Draft =
   | { kind: "speak"; heard: string | null }
   | { kind: "order"; picked: number[]; size: number }
   | { kind: "context"; value: string }
-  | { kind: "transform"; value: string };
+  | { kind: "transform"; value: string }
+  | { kind: "meeting"; selected: number | null };
 
 export function emptyDraft(activity: Activity): Draft {
   if (activity.kind === "choice") return { kind: "choice", selected: null };
@@ -62,6 +65,9 @@ export function emptyDraft(activity: Activity): Draft {
   if (activity.kind === "transform") {
     return { kind: "transform", value: "" };
   }
+  if (activity.kind === "meeting") {
+    return { kind: "meeting", selected: null };
+  }
   return { kind: "type", value: "" };
 }
 
@@ -69,6 +75,7 @@ export function draftReady(draft: Draft) {
   if (draft.kind === "choice") return draft.selected !== null;
   if (draft.kind === "build") return draft.picked.length > 0;
   if (draft.kind === "speak") return Boolean(draft.heard?.trim());
+  if (draft.kind === "meeting") return draft.selected !== null;
   if (draft.kind === "order") {
     return draft.size > 0 && draft.picked.length === draft.size;
   }
@@ -108,6 +115,9 @@ export function draftCorrect(activity: Activity, draft: Draft) {
   if (activity.kind === "transform" && draft.kind === "transform") {
     return matchesAnswer(activity.answer, draft.value);
   }
+  if (activity.kind === "meeting" && draft.kind === "meeting") {
+    return draft.selected === activity.answer;
+  }
   return false;
 }
 
@@ -123,6 +133,9 @@ export function spokenSentence(activity: Activity): string {
     return activity.audio;
   }
   if (activity.kind === "context") return activity.context;
+  if (activity.kind === "meeting") {
+    return activity.lines.map((line) => line.text).join(" ");
+  }
 
   if (activity.kind === "choice") {
     const option = activity.options[activity.answer];
@@ -146,6 +159,7 @@ export function answerText(activity: Activity): string {
     return activity.answer.join(" ");
   }
   if (activity.kind === "context") return activity.answer[0];
+  if (activity.kind === "meeting") return activity.options[activity.answer];
   return activity.options[activity.answer];
 }
 
@@ -234,6 +248,16 @@ export function ActivityView({ activity, draft, locked, onDraft }: ViewProps) {
         draft={draft}
         locked={locked}
         onDraft={onDraft}
+      />
+    );
+  }
+  if (activity.kind === "meeting" && draft.kind === "meeting") {
+    return (
+      <MeetingView
+        activity={activity}
+        selected={draft.selected}
+        locked={locked}
+        onSelect={(index) => onDraft({ kind: "meeting", selected: index })}
       />
     );
   }
