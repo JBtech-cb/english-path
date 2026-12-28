@@ -6,6 +6,7 @@ import { adaptivePassed } from "@/lib/badges";
 import { loadProgress, type Progress } from "@/lib/progress";
 
 export type CheckpointUnitMeta = {
+  level: string;
   slug: string;
   number: number;
   title: string;
@@ -27,14 +28,16 @@ export function CheckpointList({ units }: { units: CheckpointUnitMeta[] }) {
     <ol className="mt-4 grid gap-4 sm:grid-cols-2">
       {units.map((unit) => {
         const record = progress?.lessons[unit.adaptiveKey];
-        const passed = progress ? adaptivePassed(progress, unit.slug) : false;
+        const passed = progress
+          ? adaptivePassed(progress, unit.level, unit.slug)
+          : false;
         const lessonsDone = progress
           ? unit.keys.filter((key) => progress.lessons[key]).length
           : 0;
         const earned = passed || (progress ? lessonsDone === unit.keys.length : false);
 
         return (
-          <li key={unit.slug}>
+          <li key={`${unit.level}/${unit.slug}`}>
             <div
               className={`flex h-full flex-col justify-between gap-4 rounded-3xl border-2 p-6 ${
                 earned ? "border-leaf bg-leaf-soft" : "border-line bg-surface"
@@ -43,7 +46,8 @@ export function CheckpointList({ units }: { units: CheckpointUnitMeta[] }) {
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-[0.65rem] uppercase tracking-wider text-muted">
-                    unidade {String(unit.number).padStart(2, "0")} · {unit.title}
+                    {unit.level} · unidade {String(unit.number).padStart(2, "0")} ·{" "}
+                    {unit.title}
                   </span>
                   <span
                     className={`rounded-full px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-wide ${
@@ -72,7 +76,7 @@ export function CheckpointList({ units }: { units: CheckpointUnitMeta[] }) {
               </div>
 
               <Link
-                href={`/checkpoint/${unit.slug}`}
+                href={`/checkpoint/${unit.level.toLowerCase()}/${unit.slug}`}
                 className="btn-solid w-full px-4 py-2.5 text-[0.85rem]"
               >
                 {record ? "Refazer o checkpoint" : "Fazer o checkpoint adaptativo"}

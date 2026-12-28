@@ -14,9 +14,11 @@ export const metadata: Metadata = {
 };
 
 const units: CheckpointUnitMeta[] = publishedUnits.map((unit) => {
-  const badge = badges.find((item) => item.id === `a1/${unit.slug}`);
+  const level = unit.level.toLowerCase();
+  const badge = badges.find((item) => item.id === `${level}/${unit.slug}`);
 
   return {
+    level: unit.level,
     slug: unit.slug,
     number: unit.number,
     title: unit.title,
@@ -27,7 +29,7 @@ const units: CheckpointUnitMeta[] = publishedUnits.map((unit) => {
       (lesson) =>
         `${unit.level.toLowerCase()}/${unit.slug}/${lesson.slug}`,
     ),
-    adaptiveKey: adaptiveKey(unit.slug),
+    adaptiveKey: adaptiveKey(unit.level, unit.slug),
   };
 });
 
@@ -44,7 +46,7 @@ export default function CheckpointPage() {
             <span className="text-ink">checkpoint adaptativo</span>
           </nav>
 
-          <p className="label mt-8">a1 · um por unidade</p>
+          <p className="label mt-8">a1 e a2 · um por unidade</p>
           <h1 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-[1.02] tracking-tighter sm:text-5xl">
             Um checkpoint que muda com você.
           </h1>

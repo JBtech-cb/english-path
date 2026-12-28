@@ -14,6 +14,8 @@ export type AdaptiveItem = {
  * você erra, para treinar a mesma lição na hora.
  */
 export type AdaptivePlan = {
+  /** Nível em minúsculas, como no caminho da lição (ex.: "a2"). */
+  level: string;
   unitSlug: string;
   unitTitle: string;
   base: AdaptiveItem[];
@@ -58,6 +60,7 @@ export function buildAdaptivePlan(unit: Unit): AdaptivePlan {
   }
 
   return {
+    level: unit.level.toLowerCase(),
     unitSlug: unit.slug,
     unitTitle: unit.title,
     base,

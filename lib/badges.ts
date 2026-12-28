@@ -9,8 +9,12 @@ export const ADAPTIVE_PREFIX = "checkpoint/adaptativo/";
 /** Acerto mínimo no checkpoint adaptativo para o selo valer. */
 export const ADAPTIVE_PASS_RATIO = 0.7;
 
-export function adaptiveKey(unitSlug: string) {
-  return `${ADAPTIVE_PREFIX}${unitSlug}`;
+/** Chave do resultado adaptativo. O A1 mantém a chave antiga, sem o nível. */
+export function adaptiveKey(level: string, unitSlug: string) {
+  const code = level.toLowerCase();
+  return code === "a1"
+    ? `${ADAPTIVE_PREFIX}${unitSlug}`
+    : `${ADAPTIVE_PREFIX}${code}/${unitSlug}`;
 }
 
 /** Chave de um cenário de sobrevivência dentro do progresso. */
@@ -35,25 +39,26 @@ export type Badge = {
 };
 
 const unitCanDo: Record<string, string> = {
-  "unidade-1": "me apresentar e dizer de onde eu sou.",
-  "unidade-2": "falar da minha rotina e do meu trabalho.",
-  "unidade-3": "descrever a minha casa e dizer onde estão as coisas.",
-  "unidade-4": "pedir comida e falar de quantidades.",
-  "unidade-5": "pedir informações e escolher como chegar a um lugar.",
-  "unidade-6": "contar o que aconteceu e o que eu vou fazer.",
+  "a1/unidade-1": "me apresentar e dizer de onde eu sou.",
+  "a1/unidade-2": "falar da minha rotina e do meu trabalho.",
+  "a1/unidade-3": "descrever a minha casa e dizer onde estão as coisas.",
+  "a1/unidade-4": "pedir comida e falar de quantidades.",
+  "a1/unidade-5": "pedir informações e escolher como chegar a um lugar.",
+  "a1/unidade-6": "contar o que aconteceu e o que eu vou fazer.",
+  "a2/unidade-1": "contar o que eu fiz ontem e no fim de semana, do começo ao fim.",
 };
 
 export const badges: Badge[] = [
   ...publishedUnits.map((unit) => ({
-    id: `a1/${unit.slug}`,
+    id: `${unit.level.toLowerCase()}/${unit.slug}`,
     kind: "unit" as const,
     label: "Eu consigo…",
-    text: unitCanDo[unit.slug] ?? unit.goal,
+    text: unitCanDo[`${unit.level.toLowerCase()}/${unit.slug}`] ?? unit.goal,
     href: `/curriculo/${unit.level.toLowerCase()}/${unit.slug}`,
     keys: unit.lessons.map((lesson) =>
       lessonKey(unit.level, unit.slug, lesson.slug),
     ),
-    checkpointKey: adaptiveKey(unit.slug),
+    checkpointKey: adaptiveKey(unit.level, unit.slug),
   })),
   ...survivalScenarios.map((scenario) => ({
     id: `sobrevivencia/${scenario.slug}`,
@@ -78,8 +83,12 @@ export const badges: Badge[] = [
   })),
 ];
 
-export function adaptivePassed(progress: Progress, unitSlug: string) {
-  const record = progress.lessons[adaptiveKey(unitSlug)];
+export function adaptivePassed(
+  progress: Progress,
+  level: string,
+  unitSlug: string,
+) {
+  const record = progress.lessons[adaptiveKey(level, unitSlug)];
   return Boolean(
     record && record.total > 0 && record.best / record.total >= ADAPTIVE_PASS_RATIO,
   );
