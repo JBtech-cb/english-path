@@ -16,7 +16,7 @@ export function SiteFooter() {
   // A lição, o cenário, o checkpoint e a missão de trabalho (com a escrita)
   // ocupam a tela inteira: sem rodapé.
   if (
-    /^\/(curriculo\/[^/]+\/[^/]+\/[^/]+|sobrevivencia\/[^/]+|checkpoint\/[^/]+|trabalho\/[^/]+(?:\/escrita)?)\/?$/.test(
+    /^\/(curriculo\/[^/]+\/[^/]+\/[^/]+|sobrevivencia\/[^/]+|checkpoint\/[^/]+(?:\/[^/]+)?|trabalho\/[^/]+(?:\/escrita)?)\/?$/.test(
       pathname,
     )
   ) {
