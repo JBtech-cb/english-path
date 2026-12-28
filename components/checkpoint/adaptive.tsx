@@ -151,9 +151,9 @@ export function AdaptiveCheckpoint({
 
   useEffect(() => {
     if (screen !== "done" || saved) return;
-    recordLesson(adaptiveKey(plan.unitSlug), baseCorrect, baseTotal);
+    recordLesson(adaptiveKey(plan.level, plan.unitSlug), baseCorrect, baseTotal);
     setSaved(true);
-  }, [screen, saved, baseCorrect, baseTotal, plan.unitSlug]);
+  }, [screen, saved, baseCorrect, baseTotal, plan.level, plan.unitSlug]);
 
   return (
     <div className="relative flex h-full flex-col bg-paper">
@@ -260,7 +260,8 @@ export function AdaptiveCheckpoint({
                       : item.lessonTitle}
                   </span>
                   {activity.kind !== "dictation" &&
-                  activity.kind !== "speak" ? (
+                  activity.kind !== "speak" &&
+                  activity.kind !== "narrative" ? (
                     <SpeakButton
                       text={spokenSentence(activity)}
                       label="ouvir a frase em inglês"
@@ -403,7 +404,7 @@ export function AdaptiveCheckpoint({
                       <p className="mt-0.5 text-sm leading-relaxed">
                         {activity?.explanation}
                       </p>
-                      {activity ? (
+                      {activity && activity.kind !== "narrative" ? (
                         <p className="mt-1.5 font-mono text-[0.8rem] break-words">
                           resposta: {answerText(activity)}
                         </p>
