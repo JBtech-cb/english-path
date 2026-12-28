@@ -140,6 +140,28 @@ export type MeetingActivity = ActivityBase & {
   answer: number;
 };
 
+/** Uma frase da narrativa: o roteiro em português, uma pista e as formas aceitas. */
+export type NarrativeLine = {
+  /** O que a frase precisa dizer, em português. */
+  cue: string;
+  /** Palavras-guia em inglês, para montar a frase sem decorar. */
+  hint: string;
+  /** Formas aceitas: a comparação é a mesma de `type`. */
+  answer: string[];
+};
+
+/**
+ * Narrativa em cinco frases: a pessoa escreve uma história curta, uma frase
+ * por linha, e cada frase é corrigida na hora, com a forma certa ao lado.
+ */
+export type NarrativeActivity = ActivityBase & {
+  kind: "narrative";
+  /** A situação da história, em uma ou duas frases. */
+  scene: string;
+  /** As cinco frases, na ordem em que a história acontece. */
+  lines: NarrativeLine[];
+};
+
 export type Activity =
   | ChoiceActivity
   | BuildActivity
@@ -149,7 +171,8 @@ export type Activity =
   | OrderActivity
   | ContextActivity
   | TransformActivity
-  | MeetingActivity;
+  | MeetingActivity
+  | NarrativeActivity;
 
 export type VocabularyItem = {
   term: string;
