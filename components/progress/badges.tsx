@@ -117,7 +117,7 @@ export function Badges({ compact = false }: { compact?: boolean }) {
                 <span className="font-mono text-[0.65rem] text-muted">
                   {isEarned
                     ? badge.kind === "unit"
-                      ? "unidade A1"
+                      ? `unidade ${badge.id.split("/")[0].toUpperCase()}`
                       : badge.kind === "survival"
                         ? "sobrevivência"
                         : "trabalho"

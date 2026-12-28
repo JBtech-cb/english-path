@@ -3,9 +3,9 @@ import { Trail } from "@/components/path/trail";
 import { trail, trailTotals } from "@/lib/path";
 
 export const metadata = {
-  title: "Trilha do A1",
+  title: "Trilha",
   description:
-    "O caminho do A1, fase por fase: lições curtas em ordem de frequência, com o que você erra voltando na revisão.",
+    "O caminho do A1 e do A2, fase por fase: lições curtas em ordem de frequência, com o que você erra voltando na revisão.",
 };
 
 const method = [
@@ -44,7 +44,7 @@ export default function TrailPage() {
             <span className="text-ink">trilha</span>
           </nav>
 
-          <p className="label mt-8">a1 · {trailTotals.units} fases escritas</p>
+          <p className="label mt-8">a1 e a2 · {trailTotals.units} fases escritas</p>
           <h1 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-[1.02] tracking-tighter sm:text-5xl">
             Sua trilha, uma lição por vez.
           </h1>

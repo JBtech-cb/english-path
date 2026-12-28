@@ -163,11 +163,15 @@ export function Trail({ units }: { units: TrailUnit[] }) {
         const complete = unitDone === unit.steps.length;
 
         return (
-          <section key={unit.slug} className="mt-10" aria-label={`Fase ${unit.number}`}>
+          <section
+            key={`${unit.level}/${unit.slug}`}
+            className="mt-10"
+            aria-label={`Fase ${unit.level} ${unit.number}`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink px-5 py-4 text-paper">
               <div>
                 <p className="font-mono text-[0.65rem] uppercase tracking-wider text-paper/60">
-                  fase {String(unit.number).padStart(2, "0")}
+                  {unit.level} · fase {String(unit.number).padStart(2, "0")}
                 </p>
                 <h2 className="mt-1 font-display text-xl font-semibold tracking-tight">
                   {unit.title}
@@ -222,7 +226,7 @@ export function Trail({ units }: { units: TrailUnit[] }) {
                       <span className="min-w-0 flex-1">
                         <span className="block font-display text-lg font-semibold leading-tight tracking-tight">
                           {isCheckpoint
-                            ? `Checkpoint da fase ${String(unit.number).padStart(2, "0")}`
+                            ? `Checkpoint da fase ${unit.level} ${String(unit.number).padStart(2, "0")}`
                             : `Lição ${String(step.number).padStart(2, "0")} — ${step.title}`}
                         </span>
                         <span className="mt-1 block text-sm leading-relaxed text-muted">

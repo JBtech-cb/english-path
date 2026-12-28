@@ -126,7 +126,7 @@ export function ProgressDashboard({ steps }: { steps: StepMeta[] }) {
               <span className="text-muted">/{steps.length}</span>
             </p>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              no caminho do A1
+              no caminho
             </p>
           </div>
 

@@ -16,7 +16,7 @@ const steps: StepMeta[] = trail.flatMap((unit) =>
     href: step.href,
     label:
       step.kind === "checkpoint"
-        ? `Checkpoint da fase ${String(unit.number).padStart(2, "0")}`
+        ? `Checkpoint da fase ${unit.level} ${String(unit.number).padStart(2, "0")}`
         : `Lição ${String(step.number).padStart(2, "0")} — ${step.title}`,
     unit: unit.title,
     level: unit.level,
@@ -46,7 +46,7 @@ export default function ProgressPage() {
             primeira visita, e a cópia de segurança leva tudo para outro aparelho.
           </p>
           <p className="mt-4 font-mono text-[0.7rem] text-muted">
-            {trailTotals.steps} lições no A1 · {trailTotals.activities} atividades
+            {trailTotals.steps} lições no caminho · {trailTotals.activities} atividades
           </p>
 
           <ProgressDashboard steps={steps} />
