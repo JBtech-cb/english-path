@@ -36,9 +36,9 @@ A sessão de `/revisao` pega só o que venceu hoje, no máximo 10 itens, e não 
 
 Os **cenários de sobrevivência** (`/sobrevivencia`) são quatro situações reais do A1 — mercado, farmácia, banco e hotel —, cada uma com 12 atividades na ordem de uma conversa: ouvir quem atende, pedir, perguntar o preço, entender a resposta e fechar o diálogo. Eles usam o mesmo motor das lições, com progresso salvo no aparelho, e cada cenário desbloqueia um selo “eu consigo…”.
 
-O **checkpoint adaptativo** (`/checkpoint`) é um checkpoint por unidade que muda com as suas respostas. A base tem oito perguntas, duas de cada lição (incluindo o checkpoint da unidade). Cada erro mostra a explicação e coloca até dois reforços da mesma lição logo depois, de preferência do mesmo tipo de atividade; a sessão não passa de catorze itens. Acertar 70% ou mais das perguntas de base desbloqueia o selo da unidade — mesmo antes de fechar todas as lições. O resultado fica salvo em `checkpoint/adaptativo/<unidade>`.
+O **checkpoint adaptativo** (`/checkpoint`) é um checkpoint por unidade que muda com as suas respostas. A base tem oito perguntas, duas de cada lição (incluindo o checkpoint da unidade). Cada erro mostra a explicação e coloca até dois reforços da mesma lição logo depois, de preferência do mesmo tipo de atividade; a sessão não passa de catorze itens. Acertar 70% ou mais das perguntas de base desbloqueia o selo da unidade — mesmo antes de fechar todas as lições. O resultado fica salvo em `checkpoint/adaptativo/<unidade>`; no A2, a chave leva o nível, como `checkpoint/adaptativo/a2/unidade-1`.
 
-Os **selos “eu consigo…”** aparecem em `/progresso` e em `/checkpoint`: são seis das unidades do A1, quatro dos cenários de sobrevivência e cinco das missões de trabalho. Cada um é uma frase que você consegue dizer numa situação real, como “Eu consigo pedir comida e falar de quantidades.”.
+Os **selos “eu consigo…”** aparecem em `/progresso` e em `/checkpoint`: são as sete unidades escritas (seis do A1 e uma do A2), quatro dos cenários de sobrevivência e cinco das missões de trabalho. Cada um é uma frase que você consegue dizer numa situação real, como “Eu consigo pedir comida e falar de quantidades.”.
 
 ## Trabalho: se apresentar, escrever e participar de reunião
 
@@ -63,6 +63,17 @@ Essas missões trazem **áudios de reunião** (`meeting`): cada atividade toca u
 
 As 36 atividades do Trabalho 1 e as 24 do Trabalho 2 entram na revisão espaçada.
 
+## A2: unidade 1 — What happened?
+
+O A2 abre com a unidade 1, **What happened?** (`/curriculo/a2/unidade-1`), sobre o passado simples. São três lições e um checkpoint:
+
+- **I worked, I went** (`licao-1`): verbos regulares com -ed, irregulares como went, saw, ate, had e bought, e as palavras de tempo yesterday, last night, last week e ago.
+- **I didn't go, did you?** (`licao-2`): negativa com didn't + verbo base, pergunta com did + verbo base, respostas curtas e perguntas com what, where e when.
+- **First, then, after that** (`licao-3`): conectores para ordenar uma história e because, so e but para ligar ideias.
+- **Checkpoint — What happened?** (`checkpoint`): a unidade inteira numa situação só, do começo ao fim.
+
+Cada lição tem 12 atividades e o checkpoint tem 12: 48 no total, todas na revisão espaçada. Cada uma fecha com uma **narrativa em cinco frases** (`narrative`): a pessoa escreve a história linha por linha, com uma pista de palavras em cada linha, e cada frase é corrigida na hora — verde com ✓ na certa, vermelho com × e a forma certa na errada. Quando alguma frase sai errada, as frases ficam na tela e a pessoa corrige só o que faltou. A unidade desbloqueia o selo “Eu consigo contar o que eu fiz ontem e no fim de semana, do começo ao fim.”.
+
 ## Progresso, app instalável e publicação
 
 O progresso não sai do aparelho: lições fechadas, dias estudados, acertos de primeira e a fila da revisão ficam no `localStorage`, na chave `english-path:progress:v1`. A tela `/progresso` mostra sequência, lições concluídas, precisão e o que volta em cada um dos próximos dias.
@@ -84,7 +95,9 @@ Cada unidade tem 3 lições + 1 checkpoint. O checkpoint usa a unidade em format
 
 ## Tipos de atividade
 
-Montar a frase com banco de palavras · completar digitando · escolher pelo sentido · ouvir e escrever (ditado) · falar no microfone · ordenar o diálogo · responder em contexto · transformar a frase · escutar um trecho de reunião e responder.
+Montar a frase com banco de palavras · completar digitando · escolher pelo sentido · ouvir e escrever (ditado) · falar no microfone · ordenar o diálogo · responder em contexto · transformar a frase · escutar um trecho de reunião e responder · escrever uma narrativa em 5 frases.
+
+Em **escrever uma narrativa em 5 frases** (`narrative`), a pessoa conta uma história curta em cinco linhas, com uma pista de palavras em cada uma. Ao conferir, cada frase é corrigida na hora: a certa fica verde, a errada fica vermelha e mostra a forma certa ao lado. Dá para corrigir só as frases erradas, sem reescrever a história inteira.
 
 Em **escutar um trecho de reunião** (`meeting`), as falas de um trecho de reunião tocam em sequência, com vozes alternadas; você ouve quantas vezes quiser e responde uma pergunta sobre o que foi dito. A transcrição aparece depois de responder — ou na hora, se o navegador não falar em voz alta.
 
@@ -111,7 +124,7 @@ Funcionalidades entregues até o dia 24:
 
 24 dias (4 semanas × 6, com um dia de descanso por semana). Cada dia entrega uma parte do motor e conteúdo novo, em commits próprios.
 
-Dias 1 a 6 e os dias 8 a 12 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, o progresso salvo no aparelho com app instalável e offline, a unidade 5 do A1 com diálogos interativos, a unidade 6 do A1 com o jogo de transformação, os quatro cenários de sobrevivência, o checkpoint adaptativo com os selos “eu consigo…” e o Trabalho 1, com três missões e escrita guiada por checklist e banco de frases, e o Trabalho 2, com stand-up e reunião, áudios de reunião e prática de fala no microfone. O A1 está completo: seis unidades, 24 lições.
+Dias 1 a 6 e os dias 8 a 13 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, o progresso salvo no aparelho com app instalável e offline, a unidade 5 do A1 com diálogos interativos, a unidade 6 do A1 com o jogo de transformação, os quatro cenários de sobrevivência, o checkpoint adaptativo com os selos “eu consigo…” e o Trabalho 1, com três missões e escrita guiada por checklist e banco de frases, o Trabalho 2, com stand-up e reunião, áudios de reunião e prática de fala no microfone, e a unidade 1 do A2, What happened?, com o passado simples e a narrativa em cinco frases com correção imediata. O A1 está completo: seis unidades, 24 lições. O A2 começou: uma unidade escrita, quatro lições.
 
 ### Semana 1 — o motor interativo
 
