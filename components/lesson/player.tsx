@@ -134,9 +134,12 @@ export function LessonPlayer({
 
   function retry() {
     if (!activity) return;
-    setDraft(emptyDraft(activity));
+    // Na narrativa, as frases ficam na tela: a pessoa corrige só o que errou.
+    if (activity.kind !== "narrative") {
+      setDraft(emptyDraft(activity));
+      setAttempt((value) => value + 1);
+    }
     setResult(null);
-    setAttempt((value) => value + 1);
     setSheet(null);
   }
 
@@ -338,7 +341,8 @@ export function LessonPlayer({
                   </p>
                   {activity.kind !== "dictation" &&
                   activity.kind !== "speak" &&
-                  activity.kind !== "meeting" ? (
+                  activity.kind !== "meeting" &&
+                  activity.kind !== "narrative" ? (
                     <SpeakButton
                       text={spokenSentence(activity)}
                       label="ouvir a frase em inglês"
@@ -502,7 +506,7 @@ export function LessonPlayer({
                       <p className="mt-0.5 text-sm leading-relaxed">
                         {activity?.explanation}
                       </p>
-                      {activity ? (
+                      {activity && activity.kind !== "narrative" ? (
                         <p className="mt-1.5 font-mono text-[0.8rem] break-words">
                           resposta: {answerText(activity)}
                         </p>
@@ -516,7 +520,9 @@ export function LessonPlayer({
                       onClick={retry}
                       className="btn-solid sm:flex-1"
                     >
-                      Tentar de novo
+                      {activity?.kind === "narrative"
+                        ? "Corrigir as frases"
+                        : "Tentar de novo"}
                     </button>
                     <button
                       type="button"
@@ -608,7 +614,7 @@ export function LessonPlayer({
                   <p className="mt-2 text-[0.95rem] font-medium leading-relaxed">
                     {activity.prompt}
                   </p>
-                  <p className="mt-1.5 font-mono text-[0.8rem]">
+                  <p className="mt-1.5 whitespace-pre-line font-mono text-[0.8rem]">
                     resposta: {answerText(activity)}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -631,7 +637,9 @@ export function LessonPlayer({
                     onClick={retry}
                     className="btn-solid flex-1"
                   >
-                    Tentar de novo
+                    {activity?.kind === "narrative"
+                      ? "Corrigir as frases"
+                      : "Tentar de novo"}
                   </button>
                   <button
                     type="button"
