@@ -5,6 +5,8 @@ import type {
   Unit,
 } from "@/lib/curriculum/types";
 import { a1Outline } from "./a1";
+import { a2Outline } from "./a2";
+import { unit1 as a2Unit1 } from "./a2/unit-1";
 import { unit1 } from "./a1/unit-1";
 import { unit2 } from "./a1/unit-2";
 import { unit3 } from "./a1/unit-3";
@@ -13,18 +15,12 @@ import { unit5 } from "./a1/unit-5";
 import { unit6 } from "./a1/unit-6";
 
 /**
- * O currículo tem quatro níveis. Por enquanto só o A1 está escrito;
+ * O currículo tem quatro níveis. O A1 está completo e o A2 começou;
  * as unidades planejadas aparecem no índice com `available: false`.
  */
 export const levelOutlines: LevelOutline[] = [
   a1Outline,
-  {
-    code: "A2",
-    label: "Básico",
-    summary:
-      "Passado, futuro e comparativos. Você passa a falar de rotina, planos e experiências sem travar.",
-    units: [],
-  },
+  a2Outline,
   {
     code: "B1",
     label: "Intermediário",
@@ -41,7 +37,15 @@ export const levelOutlines: LevelOutline[] = [
   },
 ];
 
-export const publishedUnits: Unit[] = [unit1, unit2, unit3, unit4, unit5, unit6];
+export const publishedUnits: Unit[] = [
+  unit1,
+  unit2,
+  unit3,
+  unit4,
+  unit5,
+  unit6,
+  a2Unit1,
+];
 
 function normalize(value: string) {
   return value.toLowerCase();
