@@ -6,6 +6,7 @@ import type {
   ChoiceActivity,
   ContextActivity,
   DictationActivity,
+  NarrativeActivity,
   OrderActivity,
   SpeakActivity,
   TransformActivity,
@@ -31,6 +32,7 @@ export const activityKindLabel: Record<Activity["kind"], string> = {
   context: "responda em contexto",
   transform: "transforme a frase",
   meeting: "ouça a reunião e responda",
+  narrative: "narrativa em 5 frases",
 };
 
 export const transformTargetLabel: Record<
@@ -51,7 +53,8 @@ export type Draft =
   | { kind: "order"; picked: number[]; size: number }
   | { kind: "context"; value: string }
   | { kind: "transform"; value: string }
-  | { kind: "meeting"; selected: number | null };
+  | { kind: "meeting"; selected: number | null }
+  | { kind: "narrative"; values: string[] };
 
 export function emptyDraft(activity: Activity): Draft {
   if (activity.kind === "choice") return { kind: "choice", selected: null };
@@ -68,6 +71,12 @@ export function emptyDraft(activity: Activity): Draft {
   if (activity.kind === "meeting") {
     return { kind: "meeting", selected: null };
   }
+  if (activity.kind === "narrative") {
+    return {
+      kind: "narrative",
+      values: activity.lines.map(() => ""),
+    };
+  }
   return { kind: "type", value: "" };
 }
 
@@ -76,6 +85,12 @@ export function draftReady(draft: Draft) {
   if (draft.kind === "build") return draft.picked.length > 0;
   if (draft.kind === "speak") return Boolean(draft.heard?.trim());
   if (draft.kind === "meeting") return draft.selected !== null;
+  if (draft.kind === "narrative") {
+    return (
+      draft.values.length > 0 &&
+      draft.values.every((value) => value.trim().length > 0)
+    );
+  }
   if (draft.kind === "order") {
     return draft.size > 0 && draft.picked.length === draft.size;
   }
@@ -118,6 +133,11 @@ export function draftCorrect(activity: Activity, draft: Draft) {
   if (activity.kind === "meeting" && draft.kind === "meeting") {
     return draft.selected === activity.answer;
   }
+  if (activity.kind === "narrative" && draft.kind === "narrative") {
+    return activity.lines.every((line, index) =>
+      matchesAnswer(line.answer, draft.values[index] ?? ""),
+    );
+  }
   return false;
 }
 
@@ -135,6 +155,9 @@ export function spokenSentence(activity: Activity): string {
   if (activity.kind === "context") return activity.context;
   if (activity.kind === "meeting") {
     return activity.lines.map((line) => line.text).join(" ");
+  }
+  if (activity.kind === "narrative") {
+    return activity.lines[0]?.answer[0] ?? "";
   }
 
   if (activity.kind === "choice") {
@@ -160,6 +183,9 @@ export function answerText(activity: Activity): string {
   }
   if (activity.kind === "context") return activity.answer[0];
   if (activity.kind === "meeting") return activity.options[activity.answer];
+  if (activity.kind === "narrative") {
+    return activity.lines.map((line) => line.answer[0]).join("\n");
+  }
   return activity.options[activity.answer];
 }
 
@@ -258,6 +284,16 @@ export function ActivityView({ activity, draft, locked, onDraft }: ViewProps) {
         selected={draft.selected}
         locked={locked}
         onSelect={(index) => onDraft({ kind: "meeting", selected: index })}
+      />
+    );
+  }
+  if (activity.kind === "narrative" && draft.kind === "narrative") {
+    return (
+      <NarrativeView
+        activity={activity}
+        draft={draft}
+        locked={locked}
+        onDraft={onDraft}
       />
     );
   }
@@ -670,6 +706,113 @@ function TransformView({
         placeholder={`escreva a frase na forma ${target}`}
         className="mt-3 w-full rounded-xl border-2 border-line bg-surface px-4 py-3 font-mono text-[1.05rem] text-ink outline-none transition placeholder:text-muted/60 focus:border-ink disabled:opacity-70"
       />
+    </div>
+  );
+}
+
+function NarrativeView({
+  activity,
+  draft,
+  locked,
+  onDraft,
+}: ViewProps & {
+  activity: NarrativeActivity;
+  draft: { kind: "narrative"; values: string[] };
+}) {
+  const results = activity.lines.map((line, index) =>
+    matchesAnswer(line.answer, draft.values[index] ?? ""),
+  );
+  const right = results.filter(Boolean).length;
+
+  return (
+    <div>
+      <p className="text-[1.15rem] font-medium leading-snug tracking-tight sm:text-[1.35rem]">
+        {activity.prompt}
+      </p>
+      <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
+        {activity.scene}
+      </p>
+
+      {locked ? (
+        <p
+          aria-live="polite"
+          className={`mt-3 font-mono text-[0.7rem] uppercase tracking-wide ${
+            right === activity.lines.length ? "text-leaf-dark" : "text-pen"
+          }`}
+        >
+          {right} de {activity.lines.length} frases certas
+        </p>
+      ) : null}
+
+      <ol className="mt-4 space-y-3">
+        {activity.lines.map((line, index) => {
+          const value = draft.values[index] ?? "";
+          const met = locked && results[index];
+          const wrong = locked && !results[index];
+
+          return (
+            <li
+              key={`${activity.id}-${index}`}
+              className={`rounded-2xl border-2 px-3.5 py-3 ${
+                met
+                  ? "border-leaf bg-leaf-soft"
+                  : wrong
+                    ? "border-pen bg-pen/5"
+                    : "border-line bg-paper"
+              }`}
+            >
+              <div className="flex items-start gap-2.5">
+                <span
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[0.65rem] ${
+                    met
+                      ? "bg-leaf text-white"
+                      : wrong
+                        ? "bg-pen text-white"
+                        : "bg-line text-ink"
+                  }`}
+                >
+                  {met ? "✓" : wrong ? "×" : index + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <label
+                    htmlFor={`${activity.id}-line-${index}`}
+                    className="block text-[0.95rem] font-medium leading-snug"
+                  >
+                    {line.cue}
+                  </label>
+                  <p className="mt-0.5 font-mono text-[0.7rem] leading-relaxed text-muted">
+                    {line.hint}
+                  </p>
+                </div>
+              </div>
+
+              <input
+                id={`${activity.id}-line-${index}`}
+                value={value}
+                onChange={(event) => {
+                  const values = activity.lines.map(
+                    (_, position) => draft.values[position] ?? "",
+                  );
+                  values[index] = event.target.value;
+                  onDraft({ kind: "narrative", values });
+                }}
+                disabled={locked}
+                aria-label={`frase ${index + 1}: ${line.cue}`}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="escreva em inglês"
+                className="mt-2 w-full rounded-xl border-2 border-line bg-surface px-3 py-2 font-mono text-[0.95rem] text-ink outline-none transition placeholder:text-muted/60 focus:border-ink disabled:opacity-70"
+              />
+
+              {wrong ? (
+                <p className="mt-1.5 text-sm leading-relaxed text-pen">
+                  assim: {line.answer[0]}
+                </p>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
