@@ -134,8 +134,8 @@ export function LessonPlayer({
 
   function retry() {
     if (!activity) return;
-    // Na narrativa, as frases ficam na tela: a pessoa corrige só o que errou.
-    if (activity.kind !== "narrative") {
+    // Na narrativa e no convite, o texto fica na tela: a pessoa corrige só o que errou.
+    if (activity.kind !== "narrative" && activity.kind !== "invite") {
       setDraft(emptyDraft(activity));
       setAttempt((value) => value + 1);
     }
@@ -342,7 +342,8 @@ export function LessonPlayer({
                   {activity.kind !== "dictation" &&
                   activity.kind !== "speak" &&
                   activity.kind !== "meeting" &&
-                  activity.kind !== "narrative" ? (
+                  activity.kind !== "narrative" &&
+                  activity.kind !== "invite" ? (
                     <SpeakButton
                       text={spokenSentence(activity)}
                       label="ouvir a frase em inglês"
@@ -506,7 +507,9 @@ export function LessonPlayer({
                       <p className="mt-0.5 text-sm leading-relaxed">
                         {activity?.explanation}
                       </p>
-                      {activity && activity.kind !== "narrative" ? (
+                      {activity &&
+                      activity.kind !== "narrative" &&
+                      activity.kind !== "invite" ? (
                         <p className="mt-1.5 font-mono text-[0.8rem] break-words">
                           resposta: {answerText(activity)}
                         </p>
@@ -522,7 +525,9 @@ export function LessonPlayer({
                     >
                       {activity?.kind === "narrative"
                         ? "Corrigir as frases"
-                        : "Tentar de novo"}
+                        : activity?.kind === "invite"
+                          ? "Corrigir a mensagem"
+                          : "Tentar de novo"}
                     </button>
                     <button
                       type="button"
@@ -615,7 +620,12 @@ export function LessonPlayer({
                     {activity.prompt}
                   </p>
                   <p className="mt-1.5 whitespace-pre-line font-mono text-[0.8rem]">
-                    resposta: {answerText(activity)}
+                    {activity.kind !== "narrative" &&
+                    activity.kind !== "invite"
+                      ? `resposta: ${answerText(activity)}`
+                      : activity.kind === "invite"
+                        ? answerText(activity)
+                        : null}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {activity.explanation}
@@ -639,7 +649,9 @@ export function LessonPlayer({
                   >
                     {activity?.kind === "narrative"
                       ? "Corrigir as frases"
-                      : "Tentar de novo"}
+                      : activity?.kind === "invite"
+                        ? "Corrigir a mensagem"
+                        : "Tentar de novo"}
                   </button>
                   <button
                     type="button"
