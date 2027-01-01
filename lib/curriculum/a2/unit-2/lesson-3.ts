@@ -77,7 +77,7 @@ export const lesson3: Lesson = {
       options: ["but", "and", "so"],
       answer: 0,
       explanation:
-        "I'd love to, but… mostra que o convite agradou e Introduz o motivo. And somaria e so daria consequência.",
+        "I'd love to, but… mostra que o convite agradou e introduz o motivo. And somaria e so daria consequência.",
     },
     {
       kind: "type",
