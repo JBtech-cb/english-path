@@ -46,6 +46,7 @@ const unitCanDo: Record<string, string> = {
   "a1/unidade-5": "pedir informações e escolher como chegar a um lugar.",
   "a1/unidade-6": "contar o que aconteceu e o que eu vou fazer.",
   "a2/unidade-1": "contar o que eu fiz ontem e no fim de semana, do começo ao fim.",
+  "a2/unidade-2": "fazer planos, convidar e aceitar ou recusar um convite.",
 };
 
 export const badges: Badge[] = [
