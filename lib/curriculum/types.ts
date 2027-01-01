@@ -162,6 +162,42 @@ export type NarrativeActivity = ActivityBase & {
   lines: NarrativeLine[];
 };
 
+/** O que a mensagem de convite faz: convida, aceita ou recusa. */
+export type InviteMove = "invite" | "accept" | "decline";
+
+/** Um item do checklist do convite: o que a mensagem precisa ter. */
+export type InviteCheck = {
+  /** Único dentro da atividade. */
+  id: string;
+  /** O que a mensagem precisa ter, em uma frase curta. */
+  label: string;
+  /** Como cumprir o item, com as formas que o checklist reconhece. */
+  cue: string;
+  /** Expressões regulares (sem barra e sem flag) que marcam o item como feito. */
+  patterns: string[];
+};
+
+/**
+ * Escrever uma mensagem de convite: fazer, aceitar ou recusar um convite.
+ * O texto é livre e o checklist confere, no próprio texto, se cada parte
+ * apareceu; quando falta alguma, a pessoa corrige só o que faltou.
+ */
+export type InviteActivity = ActivityBase & {
+  kind: "invite";
+  /** O que a mensagem faz: convida, aceita ou recusa. */
+  move: InviteMove;
+  /** A situação da mensagem, em uma ou duas frases. */
+  situation: string;
+  /** Mínimo de palavras para poder conferir. */
+  minWords: number;
+  /** O que a mensagem precisa ter. */
+  checklist: InviteCheck[];
+  /** Frases prontas para tocar e inserir no texto. */
+  bank: { en: string; pt: string }[];
+  /** Exemplos prontos, para comparar depois de conferir. */
+  samples: string[];
+};
+
 export type Activity =
   | ChoiceActivity
   | BuildActivity
@@ -172,7 +208,8 @@ export type Activity =
   | ContextActivity
   | TransformActivity
   | MeetingActivity
-  | NarrativeActivity;
+  | NarrativeActivity
+  | InviteActivity;
 
 export type VocabularyItem = {
   term: string;
