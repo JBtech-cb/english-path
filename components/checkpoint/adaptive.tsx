@@ -144,9 +144,12 @@ export function AdaptiveCheckpoint({
 
   function retry() {
     if (!activity) return;
-    setDraft(emptyDraft(activity));
+    // Na narrativa e no convite, o texto fica na tela para a pessoa corrigir.
+    if (activity.kind !== "narrative" && activity.kind !== "invite") {
+      setDraft(emptyDraft(activity));
+      setAttempt((value) => value + 1);
+    }
     setResult(null);
-    setAttempt((value) => value + 1);
   }
 
   useEffect(() => {
@@ -261,7 +264,8 @@ export function AdaptiveCheckpoint({
                   </span>
                   {activity.kind !== "dictation" &&
                   activity.kind !== "speak" &&
-                  activity.kind !== "narrative" ? (
+                  activity.kind !== "narrative" &&
+                  activity.kind !== "invite" ? (
                     <SpeakButton
                       text={spokenSentence(activity)}
                       label="ouvir a frase em inglês"
@@ -404,7 +408,9 @@ export function AdaptiveCheckpoint({
                       <p className="mt-0.5 text-sm leading-relaxed">
                         {activity?.explanation}
                       </p>
-                      {activity && activity.kind !== "narrative" ? (
+                      {activity &&
+                      activity.kind !== "narrative" &&
+                      activity.kind !== "invite" ? (
                         <p className="mt-1.5 font-mono text-[0.8rem] break-words">
                           resposta: {answerText(activity)}
                         </p>
@@ -422,7 +428,11 @@ export function AdaptiveCheckpoint({
                       onClick={retry}
                       className="btn-solid sm:flex-1"
                     >
-                      Tentar de novo
+                      {activity?.kind === "narrative"
+                        ? "Corrigir as frases"
+                        : activity?.kind === "invite"
+                          ? "Corrigir a mensagem"
+                          : "Tentar de novo"}
                     </button>
                   </div>
                 </div>
