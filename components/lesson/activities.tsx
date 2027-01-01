@@ -1,17 +1,21 @@
 "use client";
 
+import { useRef } from "react";
 import type {
   Activity,
   BuildActivity,
   ChoiceActivity,
   ContextActivity,
   DictationActivity,
+  InviteActivity,
+  InviteMove,
   NarrativeActivity,
   OrderActivity,
   SpeakActivity,
   TransformActivity,
   TypeActivity,
 } from "@/lib/curriculum/types";
+import { countWords, evaluateChecklist } from "@/lib/writing";
 import {
   isBuildCorrect,
   matchesAnswer,
@@ -33,6 +37,13 @@ export const activityKindLabel: Record<Activity["kind"], string> = {
   transform: "transforme a frase",
   meeting: "ouça a reunião e responda",
   narrative: "narrativa em 5 frases",
+  invite: "mensagem de convite",
+};
+
+export const inviteMoveLabel: Record<InviteMove, string> = {
+  invite: "fazer o convite",
+  accept: "aceitar o convite",
+  decline: "recusar o convite",
 };
 
 export const transformTargetLabel: Record<
@@ -54,7 +65,8 @@ export type Draft =
   | { kind: "context"; value: string }
   | { kind: "transform"; value: string }
   | { kind: "meeting"; selected: number | null }
-  | { kind: "narrative"; values: string[] };
+  | { kind: "narrative"; values: string[] }
+  | { kind: "invite"; value: string };
 
 export function emptyDraft(activity: Activity): Draft {
   if (activity.kind === "choice") return { kind: "choice", selected: null };
@@ -77,6 +89,7 @@ export function emptyDraft(activity: Activity): Draft {
       values: activity.lines.map(() => ""),
     };
   }
+  if (activity.kind === "invite") return { kind: "invite", value: "" };
   return { kind: "type", value: "" };
 }
 
@@ -90,6 +103,9 @@ export function draftReady(draft: Draft) {
       draft.values.length > 0 &&
       draft.values.every((value) => value.trim().length > 0)
     );
+  }
+  if (draft.kind === "invite") {
+    return draft.value.trim().length > 0;
   }
   if (draft.kind === "order") {
     return draft.size > 0 && draft.picked.length === draft.size;
@@ -138,7 +154,16 @@ export function draftCorrect(activity: Activity, draft: Draft) {
       matchesAnswer(line.answer, draft.values[index] ?? ""),
     );
   }
+  if (activity.kind === "invite" && draft.kind === "invite") {
+    return inviteReady(activity, draft.value);
+  }
   return false;
+}
+
+/** O convite pode ser conferido: palavras suficientes e todos os itens do checklist. */
+export function inviteReady(activity: InviteActivity, value: string) {
+  if (countWords(value) < activity.minWords) return false;
+  return evaluateChecklist(value, activity.checklist).every((item) => item.met);
 }
 
 /**
@@ -159,6 +184,7 @@ export function spokenSentence(activity: Activity): string {
   if (activity.kind === "narrative") {
     return activity.lines[0]?.answer[0] ?? "";
   }
+  if (activity.kind === "invite") return activity.samples[0] ?? "";
 
   if (activity.kind === "choice") {
     const option = activity.options[activity.answer];
@@ -186,6 +212,7 @@ export function answerText(activity: Activity): string {
   if (activity.kind === "narrative") {
     return activity.lines.map((line) => line.answer[0]).join("\n");
   }
+  if (activity.kind === "invite") return activity.samples.join("\n");
   return activity.options[activity.answer];
 }
 
@@ -290,6 +317,16 @@ export function ActivityView({ activity, draft, locked, onDraft }: ViewProps) {
   if (activity.kind === "narrative" && draft.kind === "narrative") {
     return (
       <NarrativeView
+        activity={activity}
+        draft={draft}
+        locked={locked}
+        onDraft={onDraft}
+      />
+    );
+  }
+  if (activity.kind === "invite" && draft.kind === "invite") {
+    return (
+      <InviteView
         activity={activity}
         draft={draft}
         locked={locked}
@@ -813,6 +850,231 @@ function NarrativeView({
           );
         })}
       </ol>
+    </div>
+  );
+}
+
+function InviteView({
+  activity,
+  draft,
+  locked,
+  onDraft,
+}: ViewProps & {
+  activity: InviteActivity;
+  draft: { kind: "invite"; value: string };
+}) {
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const words = countWords(draft.value);
+  const checks = evaluateChecklist(draft.value, activity.checklist);
+  const metCount = checks.filter((item) => item.met).length;
+  const total = activity.checklist.length;
+  const enough = words >= activity.minWords;
+
+  function insertPhrase(phrase: string) {
+    if (locked) return;
+
+    const field = textareaRef.current;
+    const focused =
+      typeof document !== "undefined" && document.activeElement === field;
+    const text = draft.value;
+    let next = text;
+    let caret = text.length;
+
+    if (field && focused) {
+      const start = field.selectionStart ?? text.length;
+      const end = field.selectionEnd ?? start;
+      const before = text.slice(0, start);
+      const after = text.slice(end);
+      const glue = before.length > 0 && !/[\s\n]$/.test(before) ? " " : "";
+      const inserted = glue + phrase;
+      next = before + inserted + after;
+      caret = start + inserted.length;
+    } else {
+      const glue = text.length > 0 && !text.endsWith("\n") ? "\n" : "";
+      next = text + glue + phrase;
+      caret = next.length;
+    }
+
+    onDraft({ kind: "invite", value: next });
+
+    requestAnimationFrame(() => {
+      const target = textareaRef.current;
+      if (!target) return;
+      target.focus();
+      target.setSelectionRange(caret, caret);
+    });
+  }
+
+  return (
+    <div>
+      <p className="text-[1.15rem] font-medium leading-snug tracking-tight sm:text-[1.35rem]">
+        {activity.prompt}
+      </p>
+
+      <div className="mt-4 rounded-2xl rounded-tl-sm border-2 border-line bg-paper px-4 py-3">
+        <p className="font-mono text-[0.65rem] uppercase tracking-wider text-muted">
+          a situação · {inviteMoveLabel[activity.move]}
+        </p>
+        <p className="mt-1.5 text-[0.95rem] leading-relaxed">
+          {activity.situation}
+        </p>
+      </div>
+
+      {locked ? (
+        <p
+          aria-live="polite"
+          className={`mt-3 font-mono text-[0.7rem] uppercase tracking-wide ${
+            metCount === total ? "text-leaf-dark" : "text-pen"
+          }`}
+        >
+          {metCount} de {total} itens do checklist na sua mensagem
+        </p>
+      ) : null}
+
+      <label
+        htmlFor={`${activity.id}-message`}
+        className="mt-4 block font-mono text-[0.65rem] uppercase tracking-wider text-muted"
+      >
+        sua mensagem
+      </label>
+      <textarea
+        id={`${activity.id}-message`}
+        ref={textareaRef}
+        value={draft.value}
+        onChange={(event) =>
+          onDraft({ kind: "invite", value: event.target.value })
+        }
+        disabled={locked}
+        aria-label="sua mensagem"
+        rows={5}
+        autoComplete="off"
+        spellCheck={false}
+        placeholder="escreva a mensagem em inglês"
+        className="mt-2 min-h-[7.5rem] w-full resize-y rounded-xl border-2 border-line bg-surface px-3.5 py-2.5 font-mono text-[0.95rem] leading-relaxed text-ink outline-none transition placeholder:text-muted/60 focus:border-ink disabled:opacity-70"
+      />
+
+      <p
+        className={`mt-1.5 font-mono text-[0.7rem] ${
+          enough ? "text-leaf-dark" : "text-muted"
+        }`}
+      >
+        {words} {words === 1 ? "palavra" : "palavras"} · mínimo{" "}
+        {activity.minWords}
+      </p>
+
+      {!locked ? (
+        <>
+          <ul
+            aria-label="checklist da mensagem"
+            className="mt-4 space-y-2"
+          >
+            {checks.map((item) => (
+              <li
+                key={item.id}
+                className={`flex items-start gap-2.5 rounded-xl border-2 p-2.5 ${
+                  item.met
+                    ? "border-leaf bg-leaf-soft"
+                    : "border-line bg-paper"
+                }`}
+              >
+                <span
+                  aria-hidden
+                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.65rem] font-semibold ${
+                    item.met ? "bg-leaf text-white" : "bg-line/70 text-muted"
+                  }`}
+                >
+                  {item.met ? "✓" : "·"}
+                </span>
+                <div className="min-w-0">
+                  <p
+                    className={`text-[0.9rem] font-medium leading-snug ${
+                      item.met ? "text-ink" : "text-ink/80"
+                    }`}
+                  >
+                    {item.label}
+                    <span className="sr-only">
+                      {item.met ? " — feito" : " — falta"}
+                    </span>
+                  </p>
+                  {!item.met ? (
+                    <p className="mt-0.5 text-[0.8rem] leading-relaxed text-muted">
+                      {item.cue}
+                    </p>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-4" aria-label="frases prontas">
+            <p className="font-mono text-[0.65rem] uppercase tracking-wider text-muted">
+              frases prontas · toque para inserir
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {activity.bank.map((phrase) => (
+                <button
+                  key={phrase.en}
+                  type="button"
+                  onClick={() => insertPhrase(phrase.en)}
+                  aria-label={`usar a frase: ${phrase.en}`}
+                  title={phrase.pt}
+                  className="rounded-full border-2 border-line bg-paper px-3 py-1.5 text-left text-[0.85rem] leading-snug transition hover:border-ink"
+                >
+                  {phrase.en}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className="mt-4">
+          <ul className="space-y-2">
+            {checks.map((item) => (
+              <li
+                key={item.id}
+                className={`flex items-start gap-2.5 rounded-xl border-2 p-2.5 ${
+                  item.met
+                    ? "border-leaf bg-leaf-soft"
+                    : "border-pen bg-pen/5"
+                }`}
+              >
+                <span
+                  aria-hidden
+                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.65rem] font-semibold ${
+                    item.met ? "bg-leaf text-white" : "bg-pen text-white"
+                  }`}
+                >
+                  {item.met ? "✓" : "×"}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[0.9rem] font-medium leading-snug">
+                    {item.label}
+                  </p>
+                  {!item.met ? (
+                    <p className="mt-0.5 text-[0.8rem] leading-relaxed text-pen">
+                      faltou: {item.cue}
+                    </p>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-wider text-muted">
+            como outra pessoa escreveria
+          </p>
+          <ul className="mt-2 space-y-2">
+            {activity.samples.map((sample) => (
+              <li
+                key={sample}
+                className="rounded-xl border-l-4 border-marker bg-paper p-3 text-[0.92rem] leading-relaxed"
+              >
+                {sample}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
