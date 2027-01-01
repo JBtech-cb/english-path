@@ -7,6 +7,7 @@ import type {
 import { a1Outline } from "./a1";
 import { a2Outline } from "./a2";
 import { unit1 as a2Unit1 } from "./a2/unit-1";
+import { unit2 as a2Unit2 } from "./a2/unit-2";
 import { unit1 } from "./a1/unit-1";
 import { unit2 } from "./a1/unit-2";
 import { unit3 } from "./a1/unit-3";
@@ -45,6 +46,7 @@ export const publishedUnits: Unit[] = [
   unit5,
   unit6,
   a2Unit1,
+  a2Unit2,
 ];
 
 function normalize(value: string) {

@@ -1,5 +1,6 @@
 import type { LevelOutline } from "@/lib/curriculum/types";
 import { unit1 } from "./unit-1";
+import { unit2 } from "./unit-2";
 
 export const a2Outline: LevelOutline = {
   code: "A2",
@@ -16,12 +17,12 @@ export const a2Outline: LevelOutline = {
       available: true,
     },
     {
-      slug: "unidade-2",
-      number: 2,
-      title: "Plans and invitations",
-      goal: "Falar do futuro, fazer convites e aceitar ou recusar um convite.",
-      lessons: 4,
-      available: false,
+      slug: unit2.slug,
+      number: unit2.number,
+      title: unit2.title,
+      goal: unit2.goal,
+      lessons: unit2.lessons.length,
+      available: true,
     },
     {
       slug: "unidade-3",
