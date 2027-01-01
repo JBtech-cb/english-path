@@ -38,7 +38,7 @@ Os **cenários de sobrevivência** (`/sobrevivencia`) são quatro situações re
 
 O **checkpoint adaptativo** (`/checkpoint`) é um checkpoint por unidade que muda com as suas respostas. A base tem oito perguntas, duas de cada lição (incluindo o checkpoint da unidade). Cada erro mostra a explicação e coloca até dois reforços da mesma lição logo depois, de preferência do mesmo tipo de atividade; a sessão não passa de catorze itens. Acertar 70% ou mais das perguntas de base desbloqueia o selo da unidade — mesmo antes de fechar todas as lições. O resultado fica salvo em `checkpoint/adaptativo/<unidade>`; no A2, a chave leva o nível, como `checkpoint/adaptativo/a2/unidade-1`.
 
-Os **selos “eu consigo…”** aparecem em `/progresso` e em `/checkpoint`: são as sete unidades escritas (seis do A1 e uma do A2), quatro dos cenários de sobrevivência e cinco das missões de trabalho. Cada um é uma frase que você consegue dizer numa situação real, como “Eu consigo pedir comida e falar de quantidades.”.
+Os **selos “eu consigo…”** aparecem em `/progresso` e em `/checkpoint`: são as oito unidades escritas (seis do A1 e duas do A2), quatro dos cenários de sobrevivência e cinco das missões de trabalho. Cada um é uma frase que você consegue dizer numa situação real, como “Eu consigo pedir comida e falar de quantidades.”.
 
 ## Trabalho: se apresentar, escrever e participar de reunião
 
@@ -62,6 +62,17 @@ Na escrita, o texto é livre: não há resposta única. O **banco de frases** é
 Essas missões trazem **áudios de reunião** (`meeting`): cada atividade toca um trecho com várias falas, uma depois da outra, com um tom de voz diferente por pessoa; dá para ouvir de novo, ver o que foi dito e responder uma pergunta sobre o trecho. Também há atividades de **falar no microfone** (`speak`), com a comparação palavra por palavra de sempre, e o treino de pronúncia no fim da missão. Atividades feitas desbloqueiam o selo “Eu consigo…” da missão.
 
 As 36 atividades do Trabalho 1 e as 24 do Trabalho 2 entram na revisão espaçada.
+
+## A2: unidade 2 — Plans and invitations
+
+A unidade 2 do A2, **Plans and invitations** (`/curriculo/a2/unidade-2`), trata do futuro e dos convites. São três lições e um checkpoint:
+
+- **I'm going to…** (`licao-1`): planos e intenções com going to, compromissos marcados com o presente contínuo (I'm meeting Ana on Friday) e as palavras de tempo tonight, tomorrow, next week e this weekend.
+- **Are you free on Friday?** (`licao-2`): fazer um convite com Would you like to…?, Do you want to…?, Are you free…?, How about…? e Shall we…?, aceitar com I'd love to, That sounds great e Count me in, e combinar dia, hora e lugar.
+- **I can't, sorry** (`licao-3`): recusar com educação — agradecer, dizer que não pode com o motivo (have to, already have plans) e sugerir outro dia ou outra data.
+- **Checkpoint — Plans and invitations** (`checkpoint`): a unidade inteira em situações de convite, aceitação e recusa.
+
+Cada lição tem 12 atividades e o checkpoint tem 12: 48 no total, todas na revisão espaçada. Cada uma fecha com uma **mensagem de convite** (`invite`): a pessoa escreve um convite, uma resposta que aceita ou uma resposta que recusa, com um checklist ao vivo (a mensagem precisa fazer o convite, dizer o programa, o dia e a hora e pedir resposta — ou aceitar e combinar a hora, ou recusar com motivo e alternativa) e um banco de frases prontas que entram no texto com um toque. Ao conferir, cada item do checklist aparece como ✓ ou ×, com o que faltou e exemplos prontos; se faltar algo, a mensagem fica na tela e a pessoa corrige só o que faltou. A unidade desbloqueia o selo “Eu consigo fazer planos, convidar e aceitar ou recusar um convite.”.
 
 ## A2: unidade 1 — What happened?
 
@@ -95,9 +106,11 @@ Cada unidade tem 3 lições + 1 checkpoint. O checkpoint usa a unidade em format
 
 ## Tipos de atividade
 
-Montar a frase com banco de palavras · completar digitando · escolher pelo sentido · ouvir e escrever (ditado) · falar no microfone · ordenar o diálogo · responder em contexto · transformar a frase · escutar um trecho de reunião e responder · escrever uma narrativa em 5 frases.
+Montar a frase com banco de palavras · completar digitando · escolher pelo sentido · ouvir e escrever (ditado) · falar no microfone · ordenar o diálogo · responder em contexto · transformar a frase · escutar um trecho de reunião e responder · escrever uma narrativa em 5 frases · escrever uma mensagem de convite.
 
 Em **escrever uma narrativa em 5 frases** (`narrative`), a pessoa conta uma história curta em cinco linhas, com uma pista de palavras em cada uma. Ao conferir, cada frase é corrigida na hora: a certa fica verde, a errada fica vermelha e mostra a forma certa ao lado. Dá para corrigir só as frases erradas, sem reescrever a história inteira.
+
+Em **escrever uma mensagem de convite** (`invite`), a pessoa escreve livremente um convite, uma resposta que aceita ou uma resposta que recusa, com um checklist ao vivo e um banco de frases prontas. A mensagem só conta como certa quando todos os itens do checklist aparecem no texto; se faltar algum, ele aparece como × com uma dica e com exemplos prontos, e o texto fica na tela para a pessoa corrigir só o que faltou.
 
 Em **escutar um trecho de reunião** (`meeting`), as falas de um trecho de reunião tocam em sequência, com vozes alternadas; você ouve quantas vezes quiser e responde uma pergunta sobre o que foi dito. A transcrição aparece depois de responder — ou na hora, se o navegador não falar em voz alta.
 
@@ -124,7 +137,7 @@ Funcionalidades entregues até o dia 24:
 
 24 dias (4 semanas × 6, com um dia de descanso por semana). Cada dia entrega uma parte do motor e conteúdo novo, em commits próprios.
 
-Dias 1 a 6 e os dias 8 a 13 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, o progresso salvo no aparelho com app instalável e offline, a unidade 5 do A1 com diálogos interativos, a unidade 6 do A1 com o jogo de transformação, os quatro cenários de sobrevivência, o checkpoint adaptativo com os selos “eu consigo…” e o Trabalho 1, com três missões e escrita guiada por checklist e banco de frases, o Trabalho 2, com stand-up e reunião, áudios de reunião e prática de fala no microfone, e a unidade 1 do A2, What happened?, com o passado simples e a narrativa em cinco frases com correção imediata. O A1 está completo: seis unidades, 24 lições. O A2 começou: uma unidade escrita, quatro lições.
+Dias 1 a 6 e os dias 8 a 15 já estão no ar: base do site, tema, modelo de dados do currículo, as unidades 1 a 4 do A1, a trilha de lições, o áudio — frases lidas pela voz do navegador, ditado e treino de pronúncia pelo microfone —, a revisão espaçada, com fila do dia em `/revisao`, o progresso salvo no aparelho com app instalável e offline, a unidade 5 do A1 com diálogos interativos, a unidade 6 do A1 com o jogo de transformação, os quatro cenários de sobrevivência, o checkpoint adaptativo com os selos “eu consigo…” e o Trabalho 1, com três missões e escrita guiada por checklist e banco de frases, o Trabalho 2, com stand-up e reunião, áudios de reunião e prática de fala no microfone, a unidade 1 do A2, What happened?, com o passado simples e a narrativa em cinco frases com correção imediata, e a unidade 2 do A2, Plans and invitations, com going to, o presente contínuo dos compromissos e a mensagem de convite (escrever, aceitar, recusar). O A1 está completo: seis unidades, 24 lições. O A2 tem duas unidades escritas, oito lições.
 
 ### Semana 1 — o motor interativo
 
@@ -154,7 +167,7 @@ Dias 1 a 6 e os dias 8 a 13 já estão no ar: base do site, tema, modelo de dado
 
 | Dia | Conteúdo | Código |
 |---|---|---|
-| 15 | A2 · Unidade 2 (futuro, planos, agendar) | Convites: escrever, aceitar, recusar |
+| 15 | A2 · Unidade 2 (futuro, planos, agendar) | Convites: escrever, aceitar, recusar (atividade `invite` com checklist e banco de frases) |
 | 16 | A2 · Unidade 3 (comparar, recomendar, negociar) | Simulação de compra e de serviço |
 | 17 | A2 · Unidade 4 (present perfect: experiências) | Mini-entrevista "já fiz / nunca fiz" |
 | 18 | A2 · Unidade 5 (pedir, oferecer, reclamar) | Role-play de atendimento e reclamação |
